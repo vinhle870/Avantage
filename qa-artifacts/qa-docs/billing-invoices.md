@@ -91,3 +91,24 @@ Dev facts only; staging not checked. Dealer 1380, vehicle 915. Source:
   `/admin/invoice/941/pdf` and `/admin/invoice/956/pdf` still answer **HTTP 500** (AP-2529, open). The Admin invoice page's
   history listed an "Invoice PDF exported" entry dated 2026-11-02 00:45 for 941 (a log of the attempt, not a PDF). In the Admin sidebar, "Invoices" sits inside the
   collapsed group "Billing" (with "Payment history").
+
+## On Dev (v2dev) — dealer invoice tabs and the Admin "Add payment" modal, mapped 2026-11-23 (AP-2535 s4)
+
+Dev facts only; staging not checked. Dealer 1380. Source: `qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2535_2026-11-23.md`.
+
+- **Dealer `/invoice` is the "Pending payment" tab**, not every invoice. Tabs: "Pending payment" (`/invoice`), "Paid"
+  (`/invoice/paid`), "All" (`/invoice/all`); also a "Make a payment" button (`/invoice/select-payment`, not opened). A paid
+  invoice disappears from `/invoice`; its Status reads "Paid Monday, November 23, 2026". Each tab's rows link the row to
+  `/invoice/{id}`.
+- **Amount column = Grand Total with tax.** A CA$80.00 Esthetic protection contract makes invoice "$91.98" ($80.00 + GST $4.00 +
+  PST/QST $7.98); the post-generation flash says "Invoice #N ($80) is created" (pre-tax).
+- **Admin "Add payment"** (`/admin/invoice/{id}/create-payment`) opens a **modal** on the invoice page: Amount
+  `invoice_payment[amount]` (pre-filled with the Balance), Type `invoice_payment[type]` (1 Cash · 2 Cheque · 3 Credit card;
+  Cash pre-selected), Paid at `invoice_payment[paidAt]` (text, date picker; empty), Description, Dealer
+  `invoice_payment[dealer]` (the invoice's dealer pre-selected), Document (file), button Save `#invoice_payment_save`. Escape
+  closes the modal without saving. Save → same page, flash "The payment is created", Status "Paid <date>", a payment line
+  "#N Paid at <date> $-<amount>", Balance $0.00.
+- **Cancelling an Esthetic protection contract leaves its invoice alone:** Amount and "Payment pending" unchanged, no credit memo
+  (invoices 977, 978, 979 after their contracts were cancelled).
+- Records made by AP-2535 on Dev, 2026-11-23: invoices 972–980 (one per quote 6925–6932, 6934); payment **#256** (Cash, $91.98,
+  paid at 2026-11-23) on invoice 980 — that invoice is now Paid.

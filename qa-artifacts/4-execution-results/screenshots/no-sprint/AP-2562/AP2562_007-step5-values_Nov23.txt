@@ -1,0 +1,15 @@
+AP2562_007 step 5 — contracts and client on each contract. Environment: Dev
+capture_time (rows) = 2026-11-24T02:38:57Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7067/details?_locale=en
+Extended warranty row = "Extended warranty 26df1-880 CA$1,500.00" ; links 26df1-880 -> /warranty/880 , PDF -> /warranty/880/pdf
+Esthetic protection row = "Esthetic protection PNA-0000000060 Antirouille – Rust+Sound (combo) Cost: CA$80.00$ CA$80.00" ; links PNA-0000000060 -> /quote/7067/permaplate-contract , PDF -> /quote/7067/permaplate-contract-download
+contracts per product = warranty 1, Esthetic protection 1 ; invoice number shown = none
+header "Generate Contract" shown after generation = no (Q-012)
+capture_time (PDF text, read with pdf.js in the page) = 2026-11-24T02:40:51Z
+GET /warranty/880/pdf => 200 application/pdf, 3 pages
+  owner block = "Client2562-007 Checkout 300 Rue Test Montréal Québec H2X 1Y4 514-555-0007 514-555-1007 client.stage.2562007@yopmail.com"
+  client name = Checkout Client2562-007 (last name / first name fields) ; email = client.stage.2562007@yopmail.com
+  "AutoShield" in the text = not found
+GET /quote/7067/permaplate-contract-download => 200 application/pdf, 5 pages
+  OWNER INFORMATION = Last name Client2562-007 / First name Checkout / Address 300 Rue Test / City Montréal / Province Québec / Postal code H2X 1Y4 / Phone (res.) 514-555-0007 / Phone (cell.) 514-555-1007 / Email client.stage.2562007@yopmail.com
+record-only: VIN 2T1BURHE0NC562007 on both ; Esthetic delivery date and start date 2026-11-24 ; warranty "Start Date: 2026-11-23", warranty date line 2026-11-24 ; financing company printed AutoCapital Canada

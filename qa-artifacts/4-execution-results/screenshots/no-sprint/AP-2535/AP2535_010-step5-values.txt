@@ -1,0 +1,9 @@
+AP2535_010 step 5 — paid contract after reload (Q-001, record-only)
+Environment: Dev
+No Save in step 4: "Cancel" was not offered, so no cancel time exists (F-6 note: nothing to compare)
+Captured: 2026-11-23T13:09:12Z – 13:09:17Z
+URL = https://v2dev.garantieavantageplus.ca/quote/6934/permaplate-contract (reloaded)
+  "Cancel" link present = false; no message; page text = "Esthetic protection contract Details Quote Open PDF in new tab"
+URL = https://v2dev.garantieavantageplus.ca/quote/6934/details
+  Esthetic protection row = "Esthetic protection PNA-0000000043 Antirouille – Rust+Sound (combo) Cost: CA$80.00$ CA$80.00" (active, no "Cancelled")
+  "Download all documents" shown = true

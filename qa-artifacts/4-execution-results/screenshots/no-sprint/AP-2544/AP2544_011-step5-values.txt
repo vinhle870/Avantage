@@ -1,0 +1,6 @@
+Captured: 2026-11-23T14:18:11Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/quote/6960/details
+Roadside Protection row = CA$250.00, "..." menu with Generate Contract present, no Contract #
+URL: https://v2dev.garantieavantageplus.ca/road-side-protection-contracts?page=1..3
+row with VIN 2T1BURHE0NC544011 = none
+POST lines: POST /quote/6960/road-side-protection-create-contract => 200 (step 3), => 200 (step 4); no 302

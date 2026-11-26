@@ -113,3 +113,77 @@ and hold no answer; no one outside QA has commented:
 > AP-2539, AP-2540, AP-2541 and the setup-path bugs) are unchanged. Details and every
 > query tried: `qa-artifacts/1-requirements-analysis/AP-2504_requirements-analysis.md` →
 > *Knowledge lookup — 2026-11-15*.
+
+---
+
+## Ticket changes since capture — 2026-11-19
+
+**Ticket last updated:** 2026-11-18T21:06:41-05:00 · **Previous capture:** 2026-11-03 (re-read 2026-11-15) · **Re-read:** 2026-11-19T04:14Z (description and comments with `issue view --plain --comments`; the Acceptance Criteria field `customfield_10150` with `issue view --raw`; the change history through REST)
+
+**One change only: the assignee.** The change history shows a single entry since the
+2026-11-15 re-read: on 2026-11-18T21:06:41-05:00 Ken Nguyen changed the assignee from
+Ken Nguyen to **Vinh Le - QC** (the QA account). The status is still **QC**.
+
+The description and the acceptance criteria are **unchanged** — the `customfield_10150`
+text read on 2026-11-19 is word for word the text transcribed above (four Given/When/Then
+blocks and the Creditor Insurance note). No sprint and no fix version (`no-sprint`). The
+12 attachments are the QA's own `AP-2504_Q-001_highlighted.png` – `AP-2504_Q-012_highlighted.png`
+uploaded on 2026-11-08. The linked issues are the four QA bugs AP-2538, AP-2539, AP-2540,
+AP-2541 (all Backlog). The ticket still has only the three QA comments (19460, 19462,
+19533) — **no one has answered Q-001**, and there is no new comment.
+
+| Date | Author | Summary (one line) |
+|---|---|---|
+| — | — | No new comment since 2026-11-08 |
+
+> **2026-11-19 — later check-out Stories now delivered (batch decision D-3).** The Stories
+> that redesign the contract "check out" page for every quote product, GAP and Creditor
+> Insurance included, are now in **QC** (assigned to Vinh Le - QC, updated 2026-11-18):
+> AP-2544 (vehicle card), AP-2545 (owner card), AP-2546 (financing card), AP-2550 (check-out
+> UX), AP-2551 (quote-level "Generate Contract" → check-out), AP-2559 (vehicle card errors),
+> AP-2560 (client card errors), AP-2562 (check-out process) and AP-2567 (check-out step
+> wizard). Under the QA batch decision of 2026-11-19
+> (D-3, continuing the orchestrator decision of 2026-11-15): *"Delivered later Stories
+> supersede older AC on the points they redesign"*. Their sentences that touch AP-2504's
+> criteria, quoted from each Story's Acceptance Criteria field or description:
+>
+> - **AP-2567** (entry point and flow): "**Given** the dealer has a product selected in a
+>   quote **When** the dealer clicks on “Generate Contract” on the details page **Then** the
+>   dealer will be redirected to the checkout summary page **(Step 4)**"; Steps 1 – 3
+>   (Vehicle, Client, Products) each "saves the validated information and redirect to the
+>   summary page **(Step 4)**"; on the summary page an invalid vehicle, client or product
+>   value redirects to Step 1, 2 or 3; "**When** no error is found **Then** dealer sees the
+>   summary page and can “Generate Contract”".
+> - **AP-2551** "Generate all quote contract" (QC; description: "A dealer can generate all
+>   the quotes contract in one submit."): "**GIVEN** a quote has at least 1 unfinalized
+>   quote **WHEN** the dealer the quote’s detail page **THEN** the “Generate Contract”
+>   button is avaible" and "**WHEN** the dealer clicks on the button **THEN** the dealer
+>   will be redirected to the checkout page". *(Added 2026-11-19 on review R1 F-3; it is a
+>   quote-level button, and neither it nor AP-2567 names the product rows' actions.)*
+> - **AP-2562**: "**Given** the dealer validates all the fields **When** the dealer clicks on
+>   “Generate contract” **Then** it will create the contracts and redirects to the quote
+>   detail".
+> - **AP-2544** (names GAP and Creditor Insurance): "the “Vehicle information” card is
+>   shown above the “Owner information”"; "All inputs are read-only except for the VIN
+>   input."; "the form is prefilled with the quote’s vehicle information."; "a dealer
+>   provide the VIN (required) and In service date (optional) … it generates the contract
+>   as usual and saves the vin and service date in `vehicle`."
+> - **AP-2545** (names GAP and Creditor Insurance): "the “Owner information” card show the
+>   same input from `/quote/{quoteId}/client`. The `Indian status certificate`, `Drivers
+>   license`, and the 2 checkboxes are not shown."; "**WHEN** a dealer generates a contract
+>   and is succesfull. **THEN** it update the quote’s client information".
+> - **AP-2546** (names GAP and Creditor Insurance): "the “Financing information” show a
+>   resume of the financing contract and the detailed content is collapsed." and "**WHEN**
+>   the dealer click on “More” **THEN** the content is revealed".
+> - **AP-2550** (description, no AC): "The VIN is always required and can be updated when
+>   changed"; "Add an error count on each card when form is invalid."; "For each program,
+>   all specific field for the contract are shown in the “Product summary”"; "The Owner and
+>   Co-owner information can always be updated."
+> - **AP-2559**: vehicle errors are "shown in the Vehicle card in the checkout page"; and
+>   "**Given** the dealer is checking-out a quote without a GAP/Creditor insurance **When**
+>   the checkout page is shown **Then** the “Financing information” card is not visible."
+> - **AP-2560**: client errors are "shown in the client card" and "only shown in the
+>   "Client" card".
+>
+> Recorded as written; which AP-2504 criteria they supersede is set out in the requirements
+> analysis of 2026-11-19, not here. AP-2504's own text above is not edited.

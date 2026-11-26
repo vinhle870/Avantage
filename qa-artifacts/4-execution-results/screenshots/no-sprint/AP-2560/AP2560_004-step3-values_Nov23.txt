@@ -1,0 +1,14 @@
+AP2560_004 step 3 — values read from the page (Environment: Dev)
+Capture time: 2026-11-24T02:16:11Z
+Page shown after the header "Generate Contract": /quote/7056/checkout/product/warranty (cards: Extended warranty, Summary of products; no client card on this step)
+Client step opened by address: /quote/7056/checkout/client?_locale=en (GET 200)
+Client card error messages = none; count badge = none; controls on the page = Back, Previous, Next (no Add / Edit control)
+email = client.stage.2560004@yopmail.com
+firstName = Client
+lastName = Card2560-004
+address = 300 Rue Test
+city = Montréal
+province = Québec
+postalCode = H2X 1Y4
+telHome = 514-555-0004
+telWork = 514-555-1004

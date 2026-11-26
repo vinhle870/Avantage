@@ -1,0 +1,7 @@
+AP2550_006 step 5 — saved values read back on Dev (Environment: Dev)
+Capture time: 2026-11-23T15:47:52Z (values read from the page within the preceding minute)
+Contract: APOP01-863 (/warranty/863), Invoice #990 ($456.00) — flash "Invoice #990 ($456.00) is created"
+URL /vehicle/1432/details: heading = Vehicle VIN:2T1BURHE0NC550906 (old 2T1BURHE0NC550006 not shown)
+URL /quote/6994/details: H1 = #6994 - Check Ux2550-006-Edit 2T1BURHE0NC550906; Vehicle card VIN = 2T1BURHE0NC550906 (recorded); Client card = Check Ux2550-006-Edit, 300 Rue Test, Laval Québec H2X 1Y4
+URL /quote/6994/client: First name = Check; Last name = Ux2550-006-Edit; City = Laval
+Make/model after VIN change: Toyota Corolla 2023 (unchanged — no re-decode, Q-004 recorded)

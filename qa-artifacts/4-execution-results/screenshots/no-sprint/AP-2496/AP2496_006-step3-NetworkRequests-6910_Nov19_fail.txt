@@ -1,0 +1,5 @@
+AP2496_006 — quote 6910 (Docs Download2496-006), Environment: Dev
+Captured 2026-11-19T07:45Z (UTC). Method, URL, status and content type only.
+
+GET https://v2dev.garantieavantageplus.ca/warranty/855/pdf -> 200 application/pdf (Content-Disposition: inline; filename=contrat.pdf)
+GET https://v2dev.garantieavantageplus.ca/quote/6910/documents/download (click on "Download all documents", opened in a new tab) -> 500 text/html; charset=UTF-8

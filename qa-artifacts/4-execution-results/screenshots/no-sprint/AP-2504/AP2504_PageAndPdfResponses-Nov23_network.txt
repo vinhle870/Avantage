@@ -1,0 +1,15 @@
+AP-2504 — Environment: Dev — 2026-11-23 (UTC). Method, URL, status only.
+Pages under test (FAIL evidence for AP2504_003, _006 step 3, _010 step 4 — the screenshots do not show the address bar):
+GET https://v2dev.garantieavantageplus.ca/quote/6920/insurance/create-contract/gap => 200 (opened from the Gap Insurance row action, same tab; also typed directly => 200)
+GET https://v2dev.garantieavantageplus.ca/quote/6921/insurance/create-contract/gap => 200
+GET https://v2dev.garantieavantageplus.ca/quote/6924/insurance/create-contract => 200 (opened from the Creditors insurance row action, same tab)
+Submits:
+POST https://v2dev.garantieavantageplus.ca/quote/6922/insurance/create-contract/gap => redirect to /quote/6922/details (flash "Chubb insurance contract created successfully", AVPG000087)
+POST https://v2dev.garantieavantageplus.ca/quote/6923/insurance/create-contract/gap (Last name empty) => page re-shown at the same address, error in "Owner identification", no contract
+POST https://v2dev.garantieavantageplus.ca/quote/6924/insurance/create-contract => redirect to /quote/6924/details (flash "Chubb insurance contract created successfully", AVP000194)
+Already-created check:
+GET https://v2dev.garantieavantageplus.ca/quote/6922/insurance/create-contract/gap => redirect to /quote/6922/details (red flash "Creditor insurance already created", AP-2540)
+Contract PDFs (known bug AP-2539, still open):
+GET https://v2dev.garantieavantageplus.ca/quote/6922/gap/insurance/contract-pdf => 500 (text/html error page, 13361 bytes)
+GET https://v2dev.garantieavantageplus.ca/quote/6924/chubb/insurance/contract-pdf => 500 (text/html error page, 13367 bytes)
+Third-party hosts seen from the browser during the run: freshchat.com chat widget and src.fwusercontent.com only. No insurer endpoint is called from the browser (Chubb is called server-side, not observable).

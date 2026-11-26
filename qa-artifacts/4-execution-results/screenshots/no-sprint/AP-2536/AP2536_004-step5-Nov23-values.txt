@@ -1,0 +1,7 @@
+AP2536_004 step 5 - values read from the page after reload (Environment: Dev)
+capture time: a WINDOW, not an exact time - between 2026-11-23T13:29:55Z (AP2536_003 network file written) and 2026-11-23T13:31:28Z (AP2536_007 step 2 navigation). The exact second of the reload was not recorded.
+URL: https://v2dev.garantieavantageplus.ca/quote/6938/details  (HTTP 200)
+Gap Insurance row         = "Gap Insurance CA$3,094.00"   | "..." menu = present (Edit, Generate Contract, Delete) | contract number = none | contract link = none
+Creditors insurance row   = "Creditors insurance CA$20.88 /m" | "..." menu = present | contract number = none | contract link = none
+links to /quote/6938/(gap|chubb)/insurance on the page = 0
+visible "Cancel" action anywhere on the page = none

@@ -1,0 +1,6 @@
+Captured: 2026-11-23T14:20:02Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+Typed on /quote/6961/road-side-protection-create-contract (read back from the inputs just before submit): vehicleDeliveredAt = 2026-11-10, purchaseDate = 2026-11-05, inServiceDate = 2022-06-01, stockNumber = STK2544012
+POST https://v2dev.garantieavantageplus.ca/quote/6961/road-side-protection-create-contract => 302 (about 10 s)
+GET https://v2dev.garantieavantageplus.ca/quote/6961/details => 200; Roadside row = Contract #2827; vehicle row "Delivery date: Nov 9, 2026"
+GET https://v2dev.garantieavantageplus.ca/quote/6961/vehicle => 200; quote_vehicle[deliveredAt] = 2026-11-09 (expected 2026-11-10; step-2 value was 2026-11-23); quote_vehicle[price] = 22000
+GET https://v2dev.garantieavantageplus.ca/quote/6961/auto-shield-contract/2827 => 200; App Number = RHTWQ-2827; Status Code = OPEN_SUBMITTED; no field labelled Purchase date or Delivery date; Vehicle inServiceDate = 2022-06-01T00:00:00

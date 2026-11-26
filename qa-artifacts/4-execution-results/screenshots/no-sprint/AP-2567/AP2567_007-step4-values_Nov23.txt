@@ -1,0 +1,15 @@
+Capture time (UTC): 2026-11-24T02:56:55Z (client POST at 02:56:39Z)
+Environment: Dev
+URLs: /quote/7073/details?_locale=en (Client card), /quote/7073/client?_locale=en (form read, not saved)
+email = client.stage.2567007@yopmail.com
+firstName = Wizard
+lastName = Client2567-007
+address = 300 Rue Test
+city = Montréal
+province = Québec
+postalCode = H2X 1Y4
+telHome = 514-555-0007 (digits 5145550007)
+telWork = 514-555-1007 (digits 5145551007)
+isAgreePolicy = false (no consent box on the checkout Client step)
+flash after save = "Client saved"
+requests = POST /quote/7073/checkout/client 302; GET /quote/7073/checkout 302; GET /quote/7073/checkout/vehicle 200

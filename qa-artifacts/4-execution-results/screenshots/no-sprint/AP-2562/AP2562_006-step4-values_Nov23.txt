@@ -1,0 +1,13 @@
+AP2562_006 steps 3-4 — client saved with Email left empty. Environment: Dev
+capture_time (save) = 2026-11-24T02:42:47Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7066/checkout/client
+Email required attribute = true ; label "Email*"
+error under Email = "ERROR This value should not be blank." ; other field errors = none ; flash = none ; client form still displayed = yes
+typed values kept in the form = firstName Checkout / lastName Client2562-006 / address 300 Rue Test / city Montréal / province Québec / postalCode H2X 1Y4 / telHome 514-555-0006 / telWork 514-555-1006
+capture_time (re-read) = 2026-11-24T02:42:52Z
+url = https://v2dev.garantieavantageplus.ca/quote/7066/details?_locale=en
+Client card = "Client Add" (no client stored, no email stored)
+request lines (method, address, status):
+[GET] https://v2dev.garantieavantageplus.ca/quote/7066/checkout?_locale=en => [200]   (Summary step, no product on the quote)
+[GET] https://v2dev.garantieavantageplus.ca/quote/7066/checkout/client => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7066/checkout/client => [200]

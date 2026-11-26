@@ -1,0 +1,4 @@
+AP2428_010 step 2 — Environment: Dev — captured 2026-11-23T12:16Z
+GET https://v2dev.garantieavantageplus.ca/quote/6914/permaplate-contract-download => 500
+Content type of the page shown: text/html (French technical-error page "Erreur — Désolé, l'application éprouve des difficultés techniques.")
+Contract: PNA-0000000031 on quote 6914

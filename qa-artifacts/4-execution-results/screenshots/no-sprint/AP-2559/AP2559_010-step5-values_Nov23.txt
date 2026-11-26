@@ -1,0 +1,15 @@
+AP2559_010 step 5 — financing card on the check-out Summary compared with the financing saved in step 1
+Environment: Dev. Quote 7052.
+Financing saved (step 1): between 2026-11-24T02:03:38Z and 02:04:23Z via /quote/7052/financing — "Financing saved"; company AutoCapital Canada, Type Financing, Net amount 25000, Residual 0, Monthly, 60 months, 6.99 %
+Quote page read back after the warranty save (2026-11-24T02:04Z): Financing 60 months | AutoCapital Canada | Type Financing | Financed amount 25,000.00$ | Residual 0.00$ | Term 60 | Interest rate 6.9900% | Payment amount 494.91$ Monthly
+Check-out Summary card read: 2026-11-24T02:04:46Z, /quote/7052/checkout?_locale=en
+  Heading (H3): Financing
+  Sub-heading (H6): AutoCapital Canada - Financing (60 months)
+  Type : Financing
+  Financed amount : 25,000.00$
+  Residual : 0.00$
+  Term : 60
+  Interest rate : 6.9900%
+  Payment amount : 494.91$ Monthly
+Comparison: company, amount, term and rate all match the saved financing. No raw codes (AP-2538 not met).
+No card headed "Financing information" on any check-out page of quote 7052.

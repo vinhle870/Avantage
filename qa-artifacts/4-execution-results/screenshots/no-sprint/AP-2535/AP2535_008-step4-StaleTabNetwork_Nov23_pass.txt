@@ -1,0 +1,8 @@
+AP2535_008 step 4 — tab B (opened before the cancel in tab A, not reloaded) clicks "Cancel"
+Environment: Dev
+Captured: 2026-11-23T13:07:15Z (tab A saved the cancel at 2026-11-23T13:07:10Z)
+Quote 6932, contract PNA-0000000042
+
+GET https://v2dev.garantieavantageplus.ca/quote/6932/permaplate-contract/cancel => 302
+GET https://v2dev.garantieavantageplus.ca/quote/6932/permaplate-contract => 200   (rendered inside the modal: no reason select, no Save)
+GET https://v2dev.garantieavantageplus.ca/quote/6932/permaplate-contract-download => 500   (embedded PDF, known defect AP-2512)

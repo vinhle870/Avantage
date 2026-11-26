@@ -1,0 +1,25 @@
+AP2496_007 re-run (R3 round 1 F-1) — quote 6913 (Docs Download2496-007, client.stage.2496007.1119@yopmail.com), Environment: Dev
+Captured 2026-11-19T08:03Z–08:07Z (UTC). Method, URL, status and content type only. PDF text read with pypdf (page count = PDF reader).
+
+Step 1 — before the cancel (08:03:50Z)
+GET https://v2dev.garantieavantageplus.ca/warranty/858/pdf -> 200 application/pdf (inline; filename=contrat.pdf)
+Pages = 3. Page-1 title "WARRANTY PROGRAM". Pages 2–3 start "GENERAL CONDITIONS OF WARRANTY PROGRAM - CONTRACT".
+Contract number "26df1-858" on pages 1, 2, 3. "WARRANTY PROGRAM" on pages 1, 2, 3 (within the page-2/3 heading). "CANCELLED" (upper case) on no page.
+
+Step 2 — dealer cancel, route 1 (08:04:18Z)
+/warranty/858 -> Cancel -> modal "Cancel contract", reason "Warranty is a test and not valid for sale" -> Save -> flash "The warranty is cancelled successfully"
+GET https://v2dev.garantieavantageplus.ca/warranty/858/pdf -> 200 application/pdf (08:04:34Z)
+Pages = 3. "26df1-858" on no page. Page 1 "Merchant # 1014 CANCELLED"; pages 2–3 "Application # 1014 CANCELLED".
+/admin/warranty/cancelled lists "Docs Download2496-007 client.stage.2496007.1119@yopmail.com … 26df1-858 … Invoice #966 … Credit Memo #967 (Applied to invoice)".
+GET https://v2dev.garantieavantageplus.ca/quote/6913/details -> 200; Extended warranty row "26df1-858 … Cancelled"; "Download all documents" count = 0 (Q-007 record)
+
+Step 3 — roadside contract (08:06:33Z)
+GET https://v2dev.garantieavantageplus.ca/quote/6913/road-side-protection-create-contract -> 200 ("Road Side protection program"); submit -> /quote/6913/details after 7.0 s; row "Contract #2806"
+
+Step 4
+08:06:40Z GET https://v2dev.garantieavantageplus.ca/quote/6913/road-side-protection-contract-download -> 500 text/html; charset=UTF-8
+08:06:40Z GET https://v2dev.garantieavantageplus.ca/quote/6913/road-side-protection-contract-download -> 500 text/html; charset=UTF-8
+08:06:44Z GET https://v2dev.garantieavantageplus.ca/quote/6913/documents/download (click on the action, new tab) -> 500 text/html; charset=UTF-8
+08:06:45Z GET https://v2dev.garantieavantageplus.ca/quote/6913/documents/download (retry) -> 500 text/html; charset=UTF-8
+Supplementary (not the case's link): 08:07:02Z GET https://v2dev.garantieavantageplus.ca/auto-shield-contract-pdf?pdfLink=<autoshieldstorage.blob.core.windows.net/autoshieldcontarinertest/…> (contract 2806 details page, "en") -> 200 application/pdf
+  Pages = 7; page 1 "Road Hazard Protection UNLIMITED Service Contract …"; none of "26df1-858", "WARRANTY PROGRAM", "GENERAL CONDITIONS OF WARRANTY PROGRAM - CONTRACT", "Merchant # 1014 CANCELLED", "Application # 1014 CANCELLED", "CANCELLED" on any page.

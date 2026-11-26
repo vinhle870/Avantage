@@ -1,0 +1,15 @@
+Capture time: 2026-11-23T15:14:07Z
+Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/quote/6983/details (after POST /quote/6983/permaplate-create-contract => 302)
+Read from: the quote page DOM after the Generate Contract redirect
+Flash = Esthetic protection contract generated successfully
+Flash = Invoice #989 ($80) is created
+Esthetic protection row = PNA-0000000048 (link /quote/6983/permaplate-contract), Antirouille – Rust+Sound (combo), CA$80.00, download icon, no "Generate Contract" menu
+Financing card heading = Financing 60 months
+Financing company = AutoCapital Canada
+Type = Financing
+Financed amount = 25,000.00$
+Residual = 0.00$
+Term = 60
+Interest rate = 6.9900%
+Payment amount = 494.91$ Monthly

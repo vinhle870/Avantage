@@ -1,0 +1,14 @@
+AP2560_008 step 5 — values read after the save (Environment: Dev)
+Capture time: 2026-11-24T02:21:10Z
+Page shown after saving: /quote/7059/checkout/product/warranty (flash "Client saved"); Client step then opened by address: /quote/7059/checkout/client?_locale=en (GET 200)
+Client card error messages = none (before the save: 9); count badge = none
+email = client.stage.2560008@yopmail.com
+firstName = Client
+lastName = Card2560-008
+address = 300 Rue Test
+city = Montréal
+province = Québec
+postalCode = H2X 1Y4
+telHome = 514-555-0008
+telWork = 514-555-1008
+Also carried into the warranty step's hidden owner fields at 2026-11-24T02:20:58Z: ownerFirstName = Client, ownerLastName = Card2560-008, ownerAddress = 300 Rue Test, ownerCity = Montréal, ownerProvince = Québec, ownerPostalCode = H2X 1Y4, ownerEmail = client.stage.2560008@yopmail.com, ownerTelHome = 514-555-0008, ownerTelWork = 514-555-1008

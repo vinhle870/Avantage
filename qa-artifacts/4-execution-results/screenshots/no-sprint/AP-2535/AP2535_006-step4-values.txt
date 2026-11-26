@@ -1,0 +1,13 @@
+AP2535_006 step 4 — saved cancel read back after reload
+Environment: Dev
+Save clicked at (UTC): 2026-11-23T13:05:31Z  (Montréal: 2026-11-23 08:05 EST) — both give Nov 23, 2026
+Captured: 2026-11-23T13:05:35Z
+Quote 6930, contract PNA-0000000040, invoice 977
+
+URL = https://v2dev.garantieavantageplus.ca/quote/6930/permaplate-contract (reloaded, HTTP 200)
+  "Cancel" link present = false
+  buttons/links in main = Details, Quote, Open PDF in new tab
+  warning alert text = "Cancelled - Warranty created in error (Nov 23, 2026)"
+  reason shown = Warranty created in error   (matches the reason chosen)
+  date shown = Nov 23, 2026                  (matches the Save time in UTC and in Montréal time)
+  cancelling user shown = not shown

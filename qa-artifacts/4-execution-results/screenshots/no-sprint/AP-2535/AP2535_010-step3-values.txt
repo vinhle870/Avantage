@@ -1,0 +1,8 @@
+AP2535_010 step 3 — full payment on this case's own invoice
+Environment: Dev
+Saved at (UTC): 2026-11-23T13:08:34Z
+URL = https://v2dev.garantieavantageplus.ca/admin/invoice/980 ("Add payment" modal, /admin/invoice/980/create-payment)
+  form: Amount = 91.98 (pre-filled = Balance) | Type = Cash (first offered; options Cash, Cheque, Credit card) | Paid at = 2026-11-23 | Description = (empty) | Dealer = Test QA staging - ID 1380 (pre-selected) | Document = none
+  after Save: flash "The payment is created"; Status = "Paid Monday, November 23, 2026"; payment line "#256 Paid at Nov 23, 2026 $-91.98"; Balance = $0.00
+URL = https://v2dev.garantieavantageplus.ca/invoice/paid (dealer)
+  980 #PNA-0000000043 | $91.98 | Paid Monday, November 23, 2026

@@ -1,0 +1,11 @@
+AP2535_008 step 5 — after a second cancel attempt from a stale tab
+Environment: Dev
+Tab A Save (UTC): 2026-11-23T13:07:10Z, reason "Vehicle not delivered"
+Tab B: "Cancel" -> GET .../cancel 302 -> contract page rendered in the modal, no Save offered; no second cancel saved
+Captured: 2026-11-23T13:07:33Z – 13:07:41Z
+URL = https://v2dev.garantieavantageplus.ca/quote/6932/permaplate-contract (reloaded)
+  "Cancel" link present = false
+  banner = "Cancelled - Vehicle not delivered (Nov 23, 2026)"   (first cancel's reason and date)
+URL = https://v2dev.garantieavantageplus.ca/quote/6932/details
+  Esthetic protection row = "Esthetic protection PNA-0000000042 Antirouille – Rust+Sound (combo) Cost: CA$80.00$ Cancelled CA$80.00"
+  "Cancelled" markers in the row = 1

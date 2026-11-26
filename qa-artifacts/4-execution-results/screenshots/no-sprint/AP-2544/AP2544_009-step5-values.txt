@@ -1,0 +1,6 @@
+Captured: 2026-11-23T14:15:16Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/quote/6958/details
+Gap Insurance row = AVPG000091, CA$3,094.00, no menu
+flash = Chubb insurance contract created successfully
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1409/details
+heading = Vehicle VIN:2T1BURHE0NC544009

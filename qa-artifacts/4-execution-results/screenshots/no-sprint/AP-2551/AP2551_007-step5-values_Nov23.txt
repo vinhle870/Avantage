@@ -1,0 +1,16 @@
+AP2551_007 steps 2–5 — saved contracts (quote 7010)
+Environment: Dev
+Step 2 (set-up, per-product page): /quote/7010/permaplate-create-contract, Financing company pre-selected "AutoCapital Canada", one click "Generate Contract" at 2026-11-23T16:26:21Z
+  flash = "Esthetic protection contract generated successfully" + "Invoice #995 ($80) is created"; Esthetic protection row = PNA-0000000051
+Step 3: header buttons = Back | Generate Contract | Send compliance documents | Archive; check-out opened /quote/7010/checkout/product/roadside; Summary of products row "Esthetic protection PNA-0000000051 …" (contract link, no Edit), Extended warranty with Edit, Roadside with no Edit yet
+Step 4: Stock number = STK2551007, In service date = 2022-06-01 → Next (16:26:47Z) → Summary /quote/7010/checkout; one click "Generate Contract" at 16:26:59Z → /quote/7010/details at 16:27:0xZ, flash "The contracts have been generated successfully"
+Capture time step 5: 2026-11-23T16:27:14Z
+URL: https://v2dev.garantieavantageplus.ca/quote/7010/details
+header buttons = Back | Send compliance documents | Archive
+Extended warranty = 26df1-866 (/warranty/866)
+Esthetic protection = PNA-0000000051 (same as step 2)
+Roadside Protection = Contract #2840 (/quote/7010/auto-shield-contract/2840)
+/permaplate-contracts: 37 rows scanned; rows for VIN 2T1BURHE0NC551007 = 1
+/road-side-protection-contracts: 30 rows scanned; rows for VIN 2T1BURHE0NC551007 = 1 → "2840 … Checkout Owner2551-007 514-555-0007 250.00 $"
+/quote/7010/auto-shield-contract/2840: Contract ID 2840; App Number RHTWQ-2840; Status Code OPEN_SUBMITTED; stockNumber STK2551007; inServiceDate 2022-06-01; PDF links on autoshieldcontarinertest (test)
+Invoice ids: 995 (Esthetic protection, set-up step). None shown after the generate-all submit.

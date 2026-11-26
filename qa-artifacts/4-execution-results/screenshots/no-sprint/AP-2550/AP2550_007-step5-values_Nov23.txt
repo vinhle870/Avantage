@@ -1,0 +1,6 @@
+AP2550_007 step 5 — saved values read back on Dev (Environment: Dev)
+Capture time: 2026-11-23T15:48:40Z (values read from the page within the preceding two minutes)
+Contract: PNA-0000000049 on quote 6995 — flashes "Esthetic protection contract generated successfully", "Invoice #991 ($80) is created"
+URL /vehicle/1433/details: heading = Vehicle VIN:2T1BURHE0NC550907 (old 2T1BURHE0NC550007 not shown); make/model = Toyota Corolla 2023
+URL /quote/6995/details: H1 = #6995 - Check Ux2550-007-Edit 2T1BURHE0NC550907; Vehicle card VIN = 2T1BURHE0NC550907 (recorded); Client card = Check Ux2550-007-Edit, 300 Rue Test, Laval Québec H2X 1Y4
+URL /quote/6995/client: First name = Check; Last name = Ux2550-007-Edit; City = Laval

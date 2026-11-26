@@ -1,0 +1,5 @@
+AP2543_002 steps 3-4 — typed address and reload (Environment: Dev)
+Captured: 2026-11-23T13:47Z (UTC)
+Step 3: GET https://v2dev.garantieavantageplus.ca/quote/6944/auto-shield-contract/2823?_locale=en => 200 (document)
+Step 4 (reload, F5): GET https://v2dev.garantieavantageplus.ca/quote/6944/auto-shield-contract/2823?_locale=en => 200 (document)
+Final address: https://v2dev.garantieavantageplus.ca/quote/6944/auto-shield-contract/2823?_locale=en

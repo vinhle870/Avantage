@@ -1,0 +1,18 @@
+AP2535_009 steps 4–5 — re-run read-only after R3 round 1 F-1 (no data created or changed)
+Environment: Dev
+Quote 6933 (Esthetic protection product 3 "10 ans", option 20, saved 2026-11-23 ~12:59Z; no contract)
+
+Step 4 — captured 2026-11-23T13:19:17Z
+  URL = https://v2dev.garantieavantageplus.ca/quote/6933/permaplate-contract?_locale=en
+  HTTP status = 404 (GET .../quote/6933/permaplate-contract?_locale=en => 404)
+  page heading = "Page non trouvée" / "Désolé, la page recherchée est introuvable"
+  "Cancel" link present = false; no redirect
+
+Step 5 — captured 2026-11-23T13:19:27Z (quote page reopened after step 4)
+  URL = https://v2dev.garantieavantageplus.ca/quote/6933/details
+  heading = "#6933 - Esthetic Cancel2535-009 1FAHP35NX8W239204"
+  Esthetic protection row text = "Esthetic protection Antirouille – Rust+Sound (combo) Cost: CA$80.00$ CA$80.00"
+  cost = CA$80.00   (same as step 2: Cost 80$ / CA$80.00)
+  ⋯ menu items = Edit -> /quote/6933/permaplate | Generate Contract -> /quote/6933/permaplate-create-contract | Delete -> /quote/6933/cancel-product/permaplate
+  PNA number shown = false; contract link (/quote/6933/permaplate-contract) = false
+  "Cancelled" marker = false

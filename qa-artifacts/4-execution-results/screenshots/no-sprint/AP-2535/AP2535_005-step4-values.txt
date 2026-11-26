@@ -1,0 +1,11 @@
+AP2535_005 step 4 — contract still active after leaving the Cancel modal without Save
+Environment: Dev
+Captured: 2026-11-23T13:05Z (after reload)
+Quote 6929, contract PNA-0000000039, invoice 976
+
+URL = https://v2dev.garantieavantageplus.ca/quote/6929/permaplate-contract (reloaded)
+  link "Cancel" (/quote/6929/permaplate-contract/cancel) present = true
+  page text = "Esthetic protection contract Cancel Details Quote Open PDF in new tab"
+URL = https://v2dev.garantieavantageplus.ca/quote/6929/details
+  Esthetic protection row text = "Esthetic protection PNA-0000000039 Antirouille – Rust+Sound (combo) Cost: CA$80.00$ CA$80.00"
+  "Cancelled" marker present = false

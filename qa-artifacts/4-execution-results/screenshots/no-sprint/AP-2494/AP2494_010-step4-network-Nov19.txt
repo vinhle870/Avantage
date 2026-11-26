@@ -1,0 +1,5 @@
+AP2494_010 step 4 - Environment: Dev (v2dev) - captured 2026-11-19T06:20:14Z
+GET https://v2dev.garantieavantageplus.ca/quotes?_locale=en -> 200 (navigation entry, responseStatus)
+Row data-href=/quote/6900/details, Contracts cell HTML: <ul> <li>2804</li> <li>AVP000188</li> </ul>
+Expected sale number AP2494-S-2494003 (saved 2026-11-19T06:20Z, "Contract saved"; /quote/6900/details shows "Sale #AP2494-S-2494003 · Sales rep: QA Agent") - not in the cell.
+Known defect: AP-2517.

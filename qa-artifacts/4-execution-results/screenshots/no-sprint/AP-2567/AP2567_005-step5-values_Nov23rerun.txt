@@ -1,0 +1,9 @@
+Capture time (UTC): 2026-11-24T03:26:00Z (vehicle completion) / 2026-11-24T03:26:27Z (after VIN save, POST at 03:26:15Z)
+Environment: Dev
+URLs: /quote/7083/details?_locale=en, /vehicle/1521/details?_locale=en
+Pre-condition: Kilometers = 15000, Fuel type = GASOLINE (warranty modal "Update vehicle" -> "Vehicle saved"), Price = 25000 (/quote/7083/vehicle -> "Vehicle saved"), no warranty saved
+VIN typed = 2T1BURHE0NC567105
+quote details VIN = 2T1BURHE0NC567105, Mileage = 15000km
+vehicle 1521 VIN = 2T1BURHE0NC567105
+flash after save = "Vehicle saved"; no vehicle.vehicle alert; vehicle form no longer shown
+requests = POST /quote/7083/checkout/vehicle 302; GET /quote/7083/checkout 302; GET /quote/7083/checkout/client 200

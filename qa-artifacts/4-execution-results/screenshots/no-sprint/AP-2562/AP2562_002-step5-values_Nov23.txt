@@ -1,0 +1,6 @@
+AP2562_002 step 5 — saved state after the refused click. Environment: Dev
+capture_time = 2026-11-24T02:33:57Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7063/details?_locale=en
+Esthetic protection row text = "Esthetic protection Antirouille – Rust+Sound (combo) Cost: CA$80.00$ CA$80.00"
+Esthetic protection row menu = Edit (/quote/7063/permaplate) · Generate Contract (/quote/7063/permaplate-create-contract) · Delete (/quote/7063/cancel-product/permaplate)
+contract number on any product row = none

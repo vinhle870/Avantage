@@ -1,0 +1,24 @@
+capture_time_utc: 2026-11-23T14:44:05.264Z
+url: https://v2dev.garantieavantageplus.ca/quote/6965/warranty/generate-contract
+headings: H1 Extended Warranty Contract / H4 Vehicle identification / H4 Owner identification / H3 Product Summary
+[vehicleVIN] [text, required] = 1FAHP35NX8W239204
+First name [text, required] = Contract
+Last name [text, required] = Owner2545-001
+Company [text] = Societe2545-001
+Address [text, required] = 200 Rue Test
+Address 2 [text] = Bureau 5
+City [text, required] = Montréal
+Province [select, required] = Québec
+Postal code [text, required] = H2X 1Y4
+Email [email, required] = client.stage.2545001@yopmail.com
+Home phone [text, required] = 514-555-1001
+Work phone [text, required] = 514-555-2001
+Indian status certificate [text] = ISC2545001
+Drivers license [text] = DL2545001
+[dateStart] [text] = 2026-11-23
+[financingInformation][financingCompany] [select, required] = Choose
+province options ([ownerProvince], read 2026-11-23T14:43:28.594Z): Choose | Québec | Ontario | British Columbia | Alberta | Manitoba | Saskatchewan | Nova Scotia | New Brunswick | Newfoundland and Labrador | Prince Edward Island | Northwest Territories | Yukon | Nanavut
+text on page (2026-11-23T14:43:28.594Z): Indian status=true; Drivers license=true; FORM-L25=false; privacy policy=false; Date of birth=false; Tax exemption=false; Distributor=false
+alert: The delivery date has passed the acceptable timeframe. Please update the delivery data and the warranty start date
+edit check ("x" typed and removed, not submitted): every owner text input accepted and restored; Province select enabled
+post-processed: rebuilt at 2026-11-23T14:52:12Z from the JSON-quoted browser_evaluate output (values unchanged; note added 2026-11-23 per R3 F-2)

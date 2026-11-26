@@ -1,0 +1,13 @@
+AP2535_007 step 4 — quote page after the saved cancel
+Environment: Dev
+Save clicked at (UTC): 2026-11-23T13:06:38Z; flash "The Esthetic protection contract is cancelled successfully"
+Captured: 2026-11-23T13:06:45Z
+Quote 6931, contract PNA-0000000041, invoice 978
+
+URL = https://v2dev.garantieavantageplus.ca/quote/6931/details
+  Esthetic protection row = "Esthetic protection PNA-0000000041 Antirouille – Rust+Sound (combo) Cost: CA$80.00$ Cancelled CA$80.00"
+  marker = span.fal.fa-minus-circle.text-danger + "Cancelled" under the product line
+  contract-number link kept = true; PDF icon kept = true (Q-010)
+  "Download all documents" before cancel = shown; after cancel = not shown (Q-010)
+  Subtotal = CA$25,080.00 (unchanged; still counts the cancelled CA$80.00)
+Reference, same build: quote 6911 (AP-2496 record, read only) Extended warranty cancelled marker = same markup span.fal.fa-minus-circle.text-danger + "Cancelled" (inside the collapsed warranty details), icon colour rgb(248,108,107)

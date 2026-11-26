@@ -1,0 +1,5 @@
+Captured: 2026-11-23T14:22:30Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/quote/6963/warranty/generate-contract (second quote on vehicle 1413)
+quote_vehicle[vehicle] = 1413; delivery date pre-filled = 2026-11-23
+VIN input = 2T1BURHE0NC544914
+In service date = no such field on the page -> "In service date not observable on a new quote (Q-009)"

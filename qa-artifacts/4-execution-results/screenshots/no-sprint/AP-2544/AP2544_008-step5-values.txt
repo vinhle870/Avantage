@@ -1,0 +1,6 @@
+Captured: 2026-11-23T14:14:03Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/quote/6957/details
+Esthetic protection row = PNA-0000000044 (single contract link /quote/6957/permaplate-contract), Antirouille - Rust+Sound (combo), CA$80.00, no menu
+flash = Esthetic protection contract generated successfully | Invoice #982 ($80) is created
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1408/details
+heading = Vehicle VIN:2T1BURHE0NC544008

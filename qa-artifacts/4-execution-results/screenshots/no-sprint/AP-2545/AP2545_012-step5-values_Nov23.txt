@@ -1,0 +1,16 @@
+capture_time_utc: 2026-11-23T14:51:46.899Z
+url: https://v2dev.garantieavantageplus.ca/quote/6976/permaplate-create-contract
+headings: H1 Esthetic protection Contract / H4 Vehicle identification / H4 Owner identification / H3 Product Summary
+[vehicleVIN] [text, required] = 1FAHP35NX8W239204
+First name [text, required] = Contract
+Last name [text, required] = Owner2545-012-Edit
+Company [text] = Compagnie2545
+Address [text, required] = 250 Rue Modifiee
+City [text, required] = Laval
+Province [select, required] = Québec
+Postal code [text, required] = H2X 1Y4
+Email [email] = client.stage.2545012@yopmail.com
+Home phone [text] = 514-555-1012
+Work phone [text] = 514-555-3012
+[financingInformation][financingCompany] [select, required] = Choose
+post-processed: rebuilt at 2026-11-23T14:52:12Z from the JSON-quoted browser_evaluate output (values unchanged; note added 2026-11-23 per R3 F-2)

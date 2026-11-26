@@ -1,0 +1,7 @@
+AP2550_010 step 4-5 — saved values read back on Dev (Environment: Dev)
+Capture time: 2026-11-23T15:51:22Z (values read from the page within the preceding minute)
+Contract: AutoShield Contract #2836, App Number RHTWQ-2836, Status OPEN_SUBMITTED, Effective 2026-11-23T15:50:45, tier Standard "Protection Hasards PNEU + ROUE" 12 months — flash "The Roadside protection coverage has been saved successfully" (submit to details in 6.6 s)
+AutoShield contract page /quote/6998/auto-shield-contract/2836: Vehicle vin = 2T1BURHE0NC550910; Client lastName = Ux2550-010-Edit; Client city = Laval; Vehicle stockNumber = STK2550010; Vehicle inServiceDate = 2022-06-01T00:00:00. No mention of a production server.
+URL /vehicle/1436/details: heading = Vehicle VIN:2T1BURHE0NC550910 (old 2T1BURHE0NC550010 not shown)
+URL /quote/6998/details: H1 = #6998 - Check Ux2550-010-Edit 2T1BURHE0NC550910; Vehicle card VIN = 2T1BURHE0NC550910 (recorded); Client card = Check Ux2550-010-Edit, Laval; vehicle row Delivery date = Nov 22, 2026 (page held 2026-11-23 — known AP-2544 draft BUG-003, not under test)
+URL /quote/6998/client: First name = Check; Last name = Ux2550-010-Edit; City = Laval

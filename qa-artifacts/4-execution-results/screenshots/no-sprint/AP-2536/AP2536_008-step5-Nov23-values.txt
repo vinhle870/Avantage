@@ -1,0 +1,9 @@
+AP2536_008 step 5 - values after closing the Cancel contract modal with Escape (no Save) and reloading (Environment: Dev)
+capture time: 2026-11-23T13:32:54Z
+How the modal closed: one Escape press closed the open reason list and the modal together (no close (x) icon in the modal)
+Messages after closing: none (no success, no error)
+URL: https://v2dev.garantieavantageplus.ca/quote/6940/gap/insurance  (HTTP 200 after reload)
+heading = "GAP insurance contract"
+Cancel action = present, header button "Cancel" -> /quote/6940/gap/insurance/cancel (same place step 2 found it)
+text saying cancelled/annule on the page = none
+Quote page check: https://v2dev.garantieavantageplus.ca/quote/6940/details  Gap Insurance row = "Gap Insurance AVPG000090 CA$3,094.00" (contract link still shown, nothing says cancelled)

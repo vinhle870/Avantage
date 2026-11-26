@@ -1,0 +1,7 @@
+Capture time (UTC): 2026-11-24T02:55:50Z (approx.; read right after the refused save)
+Environment: Dev
+URL: /quote/7072/details?_locale=en
+VIN = (empty)
+vehicle id = 1510
+Esthetic protection row = Antirouille – Rust+Sound (combo), CA$80.00, no contract number
+requests = POST /quote/7072/checkout/vehicle 200 (error under VIN: "ERROR This value should not be blank.")

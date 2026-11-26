@@ -1,0 +1,5 @@
+AP2535_007 step 5 — invoice before and after the cancel (Q-007, record-only)
+Environment: Dev
+Before (2026-11-23T13:00Z, /invoice): 978 #PNA-0000000041 | $91.98 | Payment pending
+After  (2026-11-23T13:06:51Z, /invoice): 978 #PNA-0000000041 | $91.98 | Payment pending
+/invoice/all at 13:08Z: no new row (no credit memo) naming PNA-0000000041

@@ -1,0 +1,18 @@
+AP2560_010 step 5 — values read on the quote pages (Environment: Dev), nothing saved
+Capture time: 2026-11-24T02:24:32Z
+/quote/7061/details?_locale=en (200) Client card: "Client Card2560-010 | 300 Rue Test | Montréal Québec | H2X 1Y4 | client.stage.2560010@yopmail.com | 514-555-0010" (control "Edit")
+/quote/7061/client?_locale=en (200) full client form:
+email = client.stage.2560010@yopmail.com
+firstName = Client
+lastName = Card2560-010
+company (label "Secondary owner or company") = Compagnie Élan
+address = 300 Rue Test
+address2 = App. 2B
+city = Montréal
+province = Québec
+postalCode = H2X 1Y4
+telHome = 514-555-0010
+telWork = 514-555-1010
+driversLicense = T1234-56789-01234
+isAgreePolicy (FORM-L25 consent) = false (never ticked: the check-out client form has no consent box)
+isSendPolicy = false

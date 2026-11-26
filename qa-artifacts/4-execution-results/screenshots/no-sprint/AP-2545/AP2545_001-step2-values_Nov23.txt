@@ -1,0 +1,21 @@
+capture_time_utc: 2026-11-23T14:42:57.346Z
+url: https://v2dev.garantieavantageplus.ca/quote/6965/client?_locale=en
+headings: H4 Client
+Email [email, required] = client.stage.2545001@yopmail.com
+First name [text, required] = Contract
+Last name [text, required] = Owner2545-001
+Secondary owner or company [text] = Societe2545-001
+Distributor name [text] = Distrib2545
+Address [text, required] = 200 Rue Test
+Address2 [text] = Bureau 5
+City [text, required] = Montréal
+Province [select, required] = Québec
+Postal code [text, required] = H2X 1Y4
+Tel home [text, required] = 514-555-1001
+Tel work [text, required] = 514-555-2001
+Indian status certificate [text] = ISC2545001
+Drivers license [text] = DL2545001
+I confirm that I have provided a copy of FORM-L25 ... [checkbox, required] = true
+Send a copy of the privacy policy to the client's email address [checkbox] = true
+province options: Choose | Québec | Ontario | British Columbia | Alberta | Manitoba | Saskatchewan | Nova Scotia | New Brunswick | Newfoundland and Labrador | Prince Edward Island | Northwest Territories | Yukon | Nanavut
+post-processed: rebuilt at 2026-11-23T14:52:12Z from the JSON-quoted browser_evaluate output (values unchanged; note added 2026-11-23 per R3 F-2)

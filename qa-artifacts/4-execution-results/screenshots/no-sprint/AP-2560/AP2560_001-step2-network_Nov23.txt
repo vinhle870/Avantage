@@ -1,0 +1,11 @@
+AP2560_001 step 2 — request lines (method, address, status only). Environment: Dev. Quote 7053.
+Captured 2026-11-24T02:10:34Z (first entry), 2026-11-24T02:11:11Z (second entry), 2026-11-24T02:11:40Z (client step submit)
+GET /quote/7053/details?_locale=en => 200
+GET /quote/7053/checkout => 302
+GET /quote/7053/checkout/vehicle => 200        (vehicle step first; flash "vehicle.vehicle.priceThis value should not be blank.")
+POST /quote/7053/checkout/vehicle => status not captured (page stayed on /checkout/vehicle, no error page)  ("Next": "Vehicle saved", stayed on the vehicle step, same price flash; the step has no Price field)
+POST /vehicle/1491/edit?redirect=/quote/7053/details => status not captured; page landed on /quote/7053/details with "Vehicle saved"  (vehicle rule: Price 25000, Cylinders 4, Engine size 1.8 via the vehicle's own Edit form)
+GET /quote/7053/details?_locale=en => 200
+GET /quote/7053/checkout => 302
+GET /quote/7053/checkout/client => 200         (Client step page, no error shown yet)
+POST /quote/7053/checkout/client => 200        ("Next" on the empty client form: 9 client messages inside the Client card)

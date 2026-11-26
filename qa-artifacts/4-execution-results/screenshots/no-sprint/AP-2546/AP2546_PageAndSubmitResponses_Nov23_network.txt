@@ -1,0 +1,20 @@
+AP-2546 — page and submit responses, Dev, 2026-11-23 (method, URL, status only; captured with Playwright waitForResponse during the run, 15:06Z–15:21Z)
+Environment: Dev
+
+AP2546_001  GET  https://v2dev.garantieavantageplus.ca/quote/6977/warranty/generate-contract  200
+AP2546_002  GET  https://v2dev.garantieavantageplus.ca/quote/6978/permaplate-create-contract  200
+AP2546_003  GET  https://v2dev.garantieavantageplus.ca/quote/6979/insurance/create-contract/gap  200
+AP2546_004  GET  https://v2dev.garantieavantageplus.ca/quote/6980/insurance/create-contract  200
+AP2546_005  GET  https://v2dev.garantieavantageplus.ca/quote/6981/warranty/generate-contract  200
+AP2546_006  GET  https://v2dev.garantieavantageplus.ca/quote/6982/permaplate-create-contract  200
+AP2546_006  POST https://v2dev.garantieavantageplus.ca/quote/6982/permaplate-create-contract  200 (refused, same page)
+AP2546_007  GET  https://v2dev.garantieavantageplus.ca/quote/6983/permaplate-create-contract  200
+AP2546_007  POST https://v2dev.garantieavantageplus.ca/quote/6983/permaplate-create-contract  302 -> /quote/6983/details
+AP2546_008  GET  https://v2dev.garantieavantageplus.ca/quote/6984/road-side-protection-create-contract  200
+AP2546_009  GET  https://v2dev.garantieavantageplus.ca/quote/6985/road-side-protection-create-contract  200
+AP2546_009  POST https://v2dev.garantieavantageplus.ca/quote/6985/road-side-protection-create-contract  302 -> /quote/6985/details
+AP2546_009  GET  https://v2dev.garantieavantageplus.ca/quote/6985/auto-shield-contract/2833  200
+AP2546_010  GET  https://v2dev.garantieavantageplus.ca/quote/6986/road-side-protection-create-contract  200
+AP2546_010  POST https://v2dev.garantieavantageplus.ca/quote/6986/road-side-protection-create-contract  302 -> /quote/6986/details
+AP2546_010  GET  https://v2dev.garantieavantageplus.ca/quote/6986/auto-shield-contract/2834  200
+AP2546_011  GET  https://v2dev.garantieavantageplus.ca/quote/6987/road-side-protection-create-contract  200

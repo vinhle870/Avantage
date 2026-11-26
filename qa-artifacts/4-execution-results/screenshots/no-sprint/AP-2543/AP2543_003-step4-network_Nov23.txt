@@ -1,0 +1,8 @@
+AP2543_003 step 4 — wrong-quote and unknown-id contract addresses (Environment: Dev)
+Captured: 2026-11-23T13:51Z (UTC). Quote A = 6946 (contract 2825), quote B = 6947 (Roadside product, no contract).
+1) GET https://v2dev.garantieavantageplus.ca/quote/6947/auto-shield-contract/2825?_locale=en => 404 (document, 0.5 s, no redirect)
+   Page: "Page non trouvée — Désolé, la page recherchée est introuvable" (French 404 page); contract 2825 details not shown; no "Cancel".
+2) GET https://v2dev.garantieavantageplus.ca/quote/6946/auto-shield-contract/999999999?_locale=en => 404 (document, 0.5 s, no redirect)
+   Page: "Page non trouvée — Désolé, la page recherchée est introuvable"; no contract details; no "Cancel".
+Step 5 control: GET https://v2dev.garantieavantageplus.ca/quote/6946/auto-shield-contract/2825?_locale=en => 200
+   Heading "Roadside protection contract"; Contract ID 2825; Status Code OPEN_SUBMITTED; "Cancel" present; no badge; no cancellation info.

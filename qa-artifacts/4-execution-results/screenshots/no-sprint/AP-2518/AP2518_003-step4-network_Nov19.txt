@@ -1,0 +1,13 @@
+AP2518_003 step 4 — quote 6857 (new vehicle 1370, VIN 2T1BURHE0NC518003), Roadside row ⋯ → Generate Contract, then one submit (Dev, 2026-11-19 ~04:27:21Z – 04:27:53Z)
+Environment: Dev (https://v2dev.garantieavantageplus.ca/)
+Method, address, status only (from the browser network log).
+
+Page open (⋯ → Generate Contract):
+GET https://v2dev.garantieavantageplus.ca/quote/6857/road-side-protection-create-contract => 200
+  H1 "Road Side protection program"; Road Side Protection Option = Protection Hasards PNEU + ROUE | Standard | 12 months | 200$; "Generate Contract" submit present
+
+Submit (Stock number STK2518-003, In service date 2022-06-01, Home phone 514-555-0538; no required field left empty, no validation refusal):
+POST https://v2dev.garantieavantageplus.ca/quote/6857/road-side-protection-create-contract => 302
+GET https://v2dev.garantieavantageplus.ca/quote/6857/details => 200
+
+Final address: /quote/6857/details — green flash "The Roadside protection coverage has been saved successfully"; Roadside row "Contract #2794" (link /quote/6857/auto-shield-contract/2794)

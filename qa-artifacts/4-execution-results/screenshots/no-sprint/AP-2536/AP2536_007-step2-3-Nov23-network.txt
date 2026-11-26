@@ -1,0 +1,4 @@
+AP2536_007 steps 2-3 - typed contract-page addresses (Environment: Dev) - 2026-11-23T13:31Z
+The step2 and step3 screenshots show the same "Page non trouvee" page; the lines below tell them apart.
+step2  GET https://v2dev.garantieavantageplus.ca/quote/6939/gap/insurance       404  (quote 6939: GAP quote, no contract) -> AP2536_007-step2-Nov23-NoContractQuote404_pass.png
+step3  GET https://v2dev.garantieavantageplus.ca/quote/99999999/gap/insurance   404  (unknown quote)                      -> AP2536_007-step3-Nov23-UnknownQuote404_pass.png

@@ -1,0 +1,3 @@
+captured (approx., from the run's response listener): 2026-11-23T14:44:25Z
+GET https://v2dev.garantieavantageplus.ca/quote/6967/permaplate-create-contract 200
+post-processed: rebuilt at 2026-11-23T14:52:12Z from the JSON-quoted browser_evaluate output (values unchanged; note added 2026-11-23 per R3 F-2)

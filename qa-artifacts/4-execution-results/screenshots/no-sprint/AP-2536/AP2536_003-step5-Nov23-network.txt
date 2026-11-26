@@ -1,0 +1,5 @@
+AP2536_003 step 5 - download icons on quote 6937 (Environment: Dev) - captured 2026-11-23T13:29:55Z
+Each icon opened a new tab (target=_blank). The screenshots step5a / step5b show the same error page, so the request lines below tell them apart.
+step5a  GET https://v2dev.garantieavantageplus.ca/quote/6937/gap/insurance/contract-pdf    500   (GAP row icon)      -> AP2536_003-step5a-Nov23-GapPdfHttp500AP2539_blocked.png
+step5b  GET https://v2dev.garantieavantageplus.ca/quote/6937/chubb/insurance/contract-pdf  500   (creditor row icon) -> AP2536_003-step5b-Nov23-CreditorPdfHttp500AP2539_blocked.png
+Known bug AP-2539 (High, Backlog).

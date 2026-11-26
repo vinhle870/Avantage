@@ -1,0 +1,6 @@
+AP2550_012 steps 3-5 — values read back on Dev (Environment: Dev)
+Capture time: 2026-11-23T15:53:04Z (values read from the page within the preceding minute)
+Step 3 refused submit (/quote/7000/warranty/generate-contract, POST 200, same address): warranty_finalize[vehicleVIN] = 2T1BURHE0NC550912 (vehicle card came back collapsed; its summary line read "Toyota · Corolla · 2023 · 2T1BURHE0NC550912 · CA$22,000.00"); owner Last name error "This value should not be blank."; owner card count = 1; vehicle card count = none; Product Summary count = none
+Step 4: contract APOP01-864 (/warranty/864), flash "Invoice #992 ($456.00) is created"
+URL /vehicle/1438/details: heading = Vehicle VIN:2T1BURHE0NC550912 (original 2T1BURHE0NC550012 not shown)
+URL /quote/7000/client: First name = Check; Last name = Ux2550-012-Edit; City = Montréal (unchanged, not edited)

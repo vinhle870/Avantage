@@ -1,0 +1,21 @@
+AP2496_004 / AP2496_005 — quote 6909 (Docs Download2496-004), Environment: Dev
+Captured 2026-11-19T07:42Z–07:44Z (UTC). Method, URL, status and content type only.
+
+07:42Z step 3 (individual downloads) and the click on "Download all documents"
+GET https://v2dev.garantieavantageplus.ca/warranty/854/pdf -> 200 application/pdf (Content-Disposition: inline; filename=contrat.pdf)
+GET https://v2dev.garantieavantageplus.ca/quote/6909/road-side-protection-contract-download -> 500 text/html; charset=UTF-8
+GET https://v2dev.garantieavantageplus.ca/quote/6909/documents/download (click on the action, opened in a new tab) -> 500 text/html; charset=UTF-8
+
+07:43Z retry
+GET https://v2dev.garantieavantageplus.ca/quote/6909/road-side-protection-contract-download -> 500 text/html; charset=UTF-8
+GET https://v2dev.garantieavantageplus.ca/quote/6909/auto-shield-contract/2805 -> 200 (contract details page; its "en" link /auto-shield-contract-pdf?pdfLink=<AutoShield test container autoshieldcontarinertest> -> 200 application/pdf, inline; filename="autoShield.pdf")
+Same quote-row roadside download on other quotes holding a roadside contract:
+GET https://v2dev.garantieavantageplus.ca/quote/6899/road-side-protection-contract-download -> 500 text/html
+GET https://v2dev.garantieavantageplus.ca/quote/6856/road-side-protection-contract-download -> 500 text/html
+GET https://v2dev.garantieavantageplus.ca/quote/6597/road-side-protection-contract-download -> 500 text/html
+
+07:44:00Z re-capture for AP2496_005 (quote 6909 reused)
+GET https://v2dev.garantieavantageplus.ca/quote/6909/details -> 200 text/html
+GET https://v2dev.garantieavantageplus.ca/warranty/854/pdf -> 200 application/pdf (inline; filename=contrat.pdf)
+GET https://v2dev.garantieavantageplus.ca/quote/6909/road-side-protection-contract-download -> 500 text/html; charset=UTF-8
+GET https://v2dev.garantieavantageplus.ca/quote/6909/documents/download -> 500 text/html; charset=UTF-8

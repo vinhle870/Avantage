@@ -1,0 +1,6 @@
+AP2567_015 step 4 — request lines (method, address, status only)
+Environment: Dev
+Click: 2026-11-24T03:03:17Z UTC (2026-11-23 22:03:17 Montréal)
+POST /quote/7080/checkout 302
+GET /quote/7080/details 200
+Landed: /quote/7080/details at 2026-11-24T03:03:23Z, flash "The contracts have been generated successfully"

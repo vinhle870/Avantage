@@ -1,0 +1,21 @@
+AP2551_006 steps 4–5 — saved contracts after the one generate-all submit (quote 7009)
+Environment: Dev
+Submit: one click on the Summary step "Generate Contract" at 2026-11-23T16:22:34Z; landed on /quote/7009/details by 16:23:07Z
+Capture time step 4: 2026-11-23T16:23:22Z
+URL: https://v2dev.garantieavantageplus.ca/quote/7009/details
+flash = "The contracts have been generated successfully"
+header buttons = Back | Send compliance documents | Archive   (no "Generate Contract")
+Extended warranty = 26df1-865 (link /warranty/865, PDF /warranty/865/pdf); no menu
+Esthetic protection = PNA-0000000050 (link /quote/7009/permaplate-contract); no menu
+Roadside Protection = Contract #2839 (link /quote/7009/auto-shield-contract/2839); no menu
+Gap Insurance = AVPG000094 (link /quote/7009/gap/insurance); premium 3,094.00$ + tax 463.33$ = 3,557.33$
+Creditors insurance = AVP000201 (link /quote/7009/chubb/insurance); Life Decreasing 60 m 20.88$/m + 1.88$ = 22.76$; ESP 1,001.65$; commission (30%) 300.49$
+Capture time step 5: 2026-11-23T16:23:40Z
+/road-side-protection-contracts: 29 rows scanned; rows for VIN 2T1BURHE0NC551006 = 1 → "2839 2T1BURHE0NC551006 Checkout Owner2551-006 514-555-0006 250.00 $"
+/permaplate-contracts: 36 rows scanned; rows for VIN = 1 → "2T1BURHE0NC551006 Checkout Owner2551-006 Cell 514-555-1006 Home 514-555-0006 80.00$"
+/gap-insurance-contracts: 30 rows scanned; rows for Borrower Owner2551-006 or AVPG000094 = 1 → "AVPG000094 Checkout Owner2551-006 494.91 $ / 60 months, TGGAP, English"
+/creditor-insurance-contracts: 80 rows scanned; rows for Borrower Owner2551-006 or AVP000201 = 1 → "AVP000201 Checkout Owner2551-006 556.16 $ / 60 months, GC6201MQ PM30, English"
+/quote/7009/auto-shield-contract/2839: Contract ID = 2839; App Number = RHTWQ-2839; Status Code = OPEN_SUBMITTED; Effective 2026-11-23T16:22:34.966; Expiry 2027-11-23; Tier Standard; Product "Protection Hasards PNEU + ROUE"; Vehicle stockNumber = STK2551006; inServiceDate = 2022-06-01; purchaseType = CASH; purchaseState = New, isNew = 1; PDF links on autoshieldstorage …/autoshieldcontarinertest/ (test container — no sign of AutoShield production)
+Invoice ids: none shown on the quote page or in a flash message after the generate-all submit
+Capture time check-out after generation: 2026-11-23T16:24:18Z
+/quote/7009/checkout?_locale=en (opened by address, not clicked): H1 "Checkout quote #7009", Summary step, every row shows its contract, red "Generate Contract" submit button shown and enabled (disabled=false)

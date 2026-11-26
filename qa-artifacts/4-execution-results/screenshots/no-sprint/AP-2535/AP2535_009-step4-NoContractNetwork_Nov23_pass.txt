@@ -1,0 +1,7 @@
+AP2535_009 step 4 — contract page address typed for a quote with a product and no contract
+Environment: Dev
+Captured: 2026-11-23T13:07:52Z
+Quote 6933 (Esthetic protection product 3 "10 ans", option 20, CA$80.00; no contract)
+
+GET https://v2dev.garantieavantageplus.ca/quote/6933/permaplate-contract?_locale=en => 404
+Page shown: "Page non trouvée — Désolé, la page recherchée est introuvable" + "Aller à l'accueil" (in French although ?_locale=en was set); no redirect, no "Cancel"

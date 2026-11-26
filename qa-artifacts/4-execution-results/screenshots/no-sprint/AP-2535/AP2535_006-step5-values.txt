@@ -1,0 +1,16 @@
+AP2535_006 step 5 — where the cancel is visible
+Environment: Dev
+Captured: 2026-11-23T13:05:42Z – 13:06:14Z
+
+URL = https://v2dev.garantieavantageplus.ca/quote/6930/details
+  Esthetic protection row = "Esthetic protection PNA-0000000040 Antirouille – Rust+Sound (combo) Cost: CA$80.00$ Cancelled CA$80.00"
+  marker = span.fal.fa-minus-circle.text-danger + "Cancelled" (icon colour rgb(248,108,107), text rgb(115,129,143))
+  contract-number link kept = true (/quote/6930/permaplate-contract); PDF icon kept = true
+  "Download all documents" shown = false
+URL = https://v2dev.garantieavantageplus.ca/admin/invoice/977?_locale=en
+  Status = Payment pending; Grand Total $91.98; Balance $91.98; footer link #PNA-0000000040 -> /admin/permaplate-contract/40
+URL = https://v2dev.garantieavantageplus.ca/admin/permaplate-contract/40
+  heading = "Esthetic protection Contract PNA-0000000040"; an embedded viewer rendering the Esthetic protection PDF permaplate-40.pdf (5 pages; contract PNA-0000000040, owner Esthetic Cancel2535-006); an Invoices table (977, Payment pending); no cancel status, reason, date or user
+  (corrected 2026-11-23 after R3 round 1 F-3 — the first version said "only an Invoices table")
+
+Q-005: cancellation date shown (contract page, date only, no time); reason shown (contract page); cancelling user = not observable; time of day = not observable

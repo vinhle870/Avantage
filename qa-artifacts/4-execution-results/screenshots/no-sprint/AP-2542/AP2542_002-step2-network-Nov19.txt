@@ -1,0 +1,5 @@
+Captured: 2026-11-19T04:06:40Z
+Environment: Dev
+TC: AP2542_002 step 2 (click Send compliance documents on /quote/6567/details)
+GET https://v2dev.garantieavantageplus.ca/compliance-documents/send?redirectUrl=/quote/6567/details&clientEmail=client.stage.2502004@yopmail.com => 500
+Modal body after 15 s: "Loading..."
