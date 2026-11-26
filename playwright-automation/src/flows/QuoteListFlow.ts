@@ -215,6 +215,122 @@ export class QuoteListFlow {
         });
     }
 
+    // ── Finding test data by search (AP-2494, 2026-11-19 rework) ──────────
+
+    /**
+     * Searches a keyword that identifies exactly one quote (e.g. a unique client email) and returns that
+     * quote's id. Used instead of fixed quote ids, so the spec does not depend on list paging.
+     */
+    async findQuoteIdBySearch(keyword: string, tab: QuoteTab = 'active'): Promise<string> {
+        return test.step(`Dealer finds the quote of "${keyword}" by search`, async () => {
+            await this.search(keyword, tab);
+            await expect(this.list.rows, `Exactly one quote matches "${keyword}" — test data left on Dev by the `
+                + 'AP-2494 manual run of 2026-11-19; if it is gone, re-run that case manually').toHaveCount(1);
+            const [id] = await this.list.readRowQuoteIds();
+            expect(id, 'Quote id read from the row').toMatch(/^\d+$/);
+            return id;
+        });
+    }
+
+    /** Quote ids on the current page are in strictly descending order (newest first). */
+    async verifyNewestFirst(): Promise<void> {
+        await test.step('Quotes are listed newest first', async () => {
+            const ids = (await this.list.readRowQuoteIds()).map(Number);
+            expect(ids.length, 'At least one row').toBeGreaterThan(0);
+            expect(ids, 'Quote ids, newest first').toEqual([...ids].sort((a, b) => b - a));
+        });
+    }
+
+    /**
+     * Walks the current search result through its own rendered page links (not URLs built here): on each
+     * page it checks every row contains `text` and that the link to the next page keeps the keyword
+     * (Q-011). Returns every quote id listed, in list order.
+     */
+    async readIdsOnEveryPageContaining(text: string): Promise<string[]> {
+        return test.step(`Every row on every page contains "${text}"`, async () => {
+            const keyword = new URL(this.page.url()).searchParams.get('quote_search[keyword]') ?? '';
+            const last = await this.list.readLastPageNumber();
+            const ids: string[] = [];
+            for (let p = 1; ; p++) {
+                await this.verifyEveryRowContains(text);
+                ids.push(...await this.list.readRowQuoteIds());
+                if (p >= last) break;
+                const href = await this.readPageLinkHref(p + 1);
+                const next = new URL(href, this.page.url());
+                expect(next.searchParams.get('quote_search[keyword]'), `Link to page ${p + 1} keeps the keyword`)
+                    .toBe(keyword);
+                const status = await this.list.open(next.pathname + next.search);
+                expect(status, `HTTP status of page ${p + 1}`).toBeLessThan(400);
+            }
+            return ids;
+        });
+    }
+
+    /** href of the rendered pagination link that leads to page `n` (the numbered link or "Next"). */
+    private async readPageLinkHref(n: number): Promise<string> {
+        const hrefs = await this.list.lnkPages.evaluateAll(as => as.map(a => a.getAttribute('href') || ''));
+        const href = hrefs.find(h => new RegExp(`[?&]page=${n}(&|$)`).test(h));
+        expect(href, `A pagination link to page ${n}`).toBeTruthy();
+        return href as string;
+    }
+
+    async verifyIdsInclude(ids: string[], quoteId: string, term: string): Promise<void> {
+        await test.step(`"${term}" lists quote ${quoteId}`, async () => {
+            expect(ids, `Quote ids listed for "${term}"`).toContain(quoteId);
+        });
+    }
+
+    /**
+     * Two searches list the same quotes in the same order. Quotes newer than the top id of the reference
+     * search are ignored, so a quote another run adds on the same vehicle in between does not fail it.
+     */
+    async verifySameIdsInSameOrder(ids: string[], reference: string[], term: string): Promise<void> {
+        await test.step(`"${term}" lists the same quotes, in the same order, as the first search`, async () => {
+            const top = Math.max(...reference.map(Number));
+            expect(ids.filter(id => Number(id) <= top), `Quote ids listed for "${term}"`).toEqual(reference);
+        });
+    }
+
+    /** Page 1 of the current list shows exactly these quote ids, in this order. */
+    async verifyPage1Ids(expected: string[]): Promise<void> {
+        await test.step('Page 1 shows the same quotes, in the same order, as before', async () => {
+            expect(await this.list.readRowQuoteIds(), 'Quote ids on page 1').toEqual(expected);
+        });
+    }
+
+    /** The current URL carries no search keyword. */
+    async verifyNoKeywordInUrl(): Promise<void> {
+        await test.step('The URL carries no search keyword', async () => {
+            expect(new URL(this.page.url()).searchParams.has('quote_search[keyword]'), 'quote_search[keyword] in the URL')
+                .toBe(false);
+        });
+    }
+
+    /**
+     * Record-only header check (Q-006 open): a header row exists and no header reads "Produits". The headers
+     * seen are recorded as a test annotation, not asserted.
+     */
+    async verifyHeadersHaveNoProduits(label: string): Promise<void> {
+        await test.step(`${label}: header row present, no "Produits" (labels recorded only)`, async () => {
+            await expect(this.list.rows.first(), 'At least one quote row').toBeVisible();
+            const headers = await this.list.readHeaders();
+            expect(headers.length, 'Header row has columns').toBeGreaterThan(0);
+            expect(headers, 'No "Produits" column').not.toContain('Produits');
+            test.info().annotations.push({ type: `${label} headers (record only, Q-006)`, description: headers.join(' · ') });
+        });
+    }
+
+    /** Reads the account's current interface language from the list heading, without a ?_locale= switch. */
+    async readInterfaceLanguage(tab: QuoteTab = 'active'): Promise<'en' | 'fr'> {
+        return test.step('Dealer reads the current interface language', async () => {
+            const status = await this.list.open(TAB_PATH[tab]);
+            expect(status, `HTTP status of ${TAB_PATH[tab]}`).toBeLessThan(400);
+            const heading = (await this.list.lblHeading.innerText()).trim();
+            expect(['Quotes', 'Cotations'], 'Quote list heading is English or French').toContain(heading);
+            return heading === 'Cotations' ? 'fr' : 'en';
+        });
+    }
+
     async readLastPageNumber(): Promise<number> {
         return this.list.readLastPageNumber();
     }

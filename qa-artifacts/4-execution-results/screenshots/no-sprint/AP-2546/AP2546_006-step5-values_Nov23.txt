@@ -1,0 +1,18 @@
+Capture time: 2026-11-23T15:13:27Z
+Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/quote/6982/permaplate-create-contract (page returned by POST, HTTP 200, after the refused submit)
+Read from: the page DOM after the refused submit (Financing information card, details opened with the chevron)
+Financing information section state on return = collapsed (aria-expanded false); opened again with one click
+Resume = AutoCapital Canada · CA$25,000.00 · 60 months · 6.9900% · CA$494.91 Monthly
+Financing company = AutoCapital Canada
+Creditor address = 200-11, Church Street Toronto Ontario M5E 1W1
+Net amount financed including RDPRM = CA$25,000.00
+Payment frequency = Monthly
+Payment per period = CA$494.91
+Due type = No
+Financing type = Financing
+Loan term = 60 months
+Residual value = CA$0.00
+Interest rate = 6.9900%
+Product Summary Financing company = Choose (error "This value should not be blank.")
+Red count badge = 1 on "Financing information", 1 on "Product Summary"

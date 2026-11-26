@@ -1,0 +1,19 @@
+AP2562_005 step 4 — saved client. Environment: Dev
+capture_time (checkout) = 2026-11-24T02:35:51Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7065/checkout
+flash = "Client saved"
+client form displayed = no (only form on the page: the Summary "checkout" form, 0 input fields)
+client errors = none
+Client card name = Checkout Client2562-005
+Client card address = 300 Rue Test / Montréal Québec / H2X 1Y4
+Client card email = client.stage.2562005@yopmail.com
+Client card home phone = 514-555-0005 (digits 5145550005, shown dashed)
+Client card work phone = 514-555-1005 (digits 5145551005, shown dashed)
+capture_time (re-read) = 2026-11-24T02:35:58Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7065/details?_locale=en
+Client card = Checkout Client2562-005 / 300 Rue Test / Montréal Québec / H2X 1Y4 / client.stage.2562005@yopmail.com / 514-555-0005 (work phone not printed on the details card)
+request lines (method, address, status):
+[GET] https://v2dev.garantieavantageplus.ca/quote/7065/checkout?_locale=en => [200]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7065/checkout/client => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7065/checkout/client => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7065/checkout => [200]

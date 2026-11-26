@@ -1,0 +1,5 @@
+AP2543_001 step 4 — click "Contract #2822" on /quote/6942/details (Environment: Dev)
+Captured: 2026-11-23T13:46Z (UTC)
+GET https://v2dev.garantieavantageplus.ca/quote/6942/auto-shield-contract/2822 => 200 (document, 3.2 s)
+Opened in: same tab (link has no target attribute; 1 tab open after the click)
+Final address: https://v2dev.garantieavantageplus.ca/quote/6942/auto-shield-contract/2822

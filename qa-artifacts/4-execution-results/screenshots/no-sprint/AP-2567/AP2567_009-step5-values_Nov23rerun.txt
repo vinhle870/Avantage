@@ -1,0 +1,6 @@
+Capture time (UTC): 2026-11-24T03:25:20Z (approx.; read after the refused Next)
+Environment: Dev
+URL: /quote/7085/details?_locale=en
+Client card = "Client Add" (no client stored)
+Esthetic protection row = CA$80.00, no contract number
+requests = POST /quote/7085/checkout/client 200 (9 fields flagged "This value should not be blank.", all inside the Client card)

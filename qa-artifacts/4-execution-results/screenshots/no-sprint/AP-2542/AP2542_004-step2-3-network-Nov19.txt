@@ -1,0 +1,5 @@
+Environment: Dev
+TC: AP2542_004 (dealer 1380 creditor-form setups, direct load of the send page in the Dealer portal)
+Step 2 (only GC960S:S30 selected, saved 04:07:18Z): GET https://v2dev.garantieavantageplus.ca/compliance-documents/send?redirectUrl=/quick-insurance-quote => 500  (captured 2026-11-19T04:07:22Z)
+Step 3 (no creditor form selected, saved 04:07:37Z):  GET https://v2dev.garantieavantageplus.ca/compliance-documents/send?redirectUrl=/quick-insurance-quote => 500  (captured 2026-11-19T04:07:40Z)
+Page body both times: "Erreur — Désolé, l'application éprouve des difficultés techniques. Veuillez recommencer une autre fois."

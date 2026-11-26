@@ -1,0 +1,17 @@
+AP2562_003 step 4 — saved VIN. Environment: Dev
+capture_time (checkout) = 2026-11-24T02:34:43Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7064/checkout
+flash = "Vehicle saved"
+vehicle form displayed = no (only form on the page: the Summary "checkout" form, no input fields)
+Vehicle card = "Toyota Corolla 2022 VIN: 2T1BURHE0NC562003 Mileage: km Designation:"
+VIN error shown = none
+capture_time (re-read) = 2026-11-24T02:34:54Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7064/details?_locale=en
+VIN = 2T1BURHE0NC562003
+url = https://v2dev.garantieavantageplus.ca/vehicle/1502/details?_locale=en
+VIN = 2T1BURHE0NC562003
+request lines (method, address, status):
+[GET] https://v2dev.garantieavantageplus.ca/quote/7064/checkout?_locale=en => [200]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7064/checkout/vehicle => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7064/checkout/vehicle => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7064/checkout => [200]

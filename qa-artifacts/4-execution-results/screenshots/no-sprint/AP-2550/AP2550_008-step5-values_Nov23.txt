@@ -1,0 +1,8 @@
+AP2550_008 step 5 — saved values read back on Dev (Environment: Dev)
+Capture time: 2026-11-23T15:49:39Z (values read from the page within the preceding minute)
+Contract: AVPG000093 on quote 6996 — flash "Chubb insurance contract created successfully" (submit to details in 5.6 s)
+URL /vehicle/1434/details: heading = Vehicle VIN:2T1BURHE0NC550908 (old 2T1BURHE0NC550008 not shown)
+URL /quote/6996/details: H1 = #6996 - Check Ux2550-008-Edit 2T1BURHE0NC550908; Vehicle card VIN = 2T1BURHE0NC550908 (recorded); Client card = Check Ux2550-008-Edit, 300 Rue Test, Laval Québec H2X 1Y4
+URL /quote/6996/details Financing card: Co-applicant = Coowner Coapp2550-008-Edit (Q-009 recorded: the edited co-owner name was written to the quote co-applicant)
+URL /quote/6996/client: First name = Check; Last name = Ux2550-008-Edit; City = Laval
+Observation (not under test): the quote page co-applicant block reads "Date Of Birth : Thursday, March 19, 1987", "ken@nekken.ca", "514-690-6330" — the same on untouched quote 7001 before any contract; the contract page's co-owner Date of birth input held 1987-03-20.

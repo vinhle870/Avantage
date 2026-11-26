@@ -1,0 +1,6 @@
+Captured: 2026-11-23T14:16:19Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/quote/6959/details
+Creditors insurance row = AVP000198, CA$18.58 /m, no menu
+flash = Chubb insurance contract created successfully
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1410/details
+heading = Vehicle VIN:2T1BURHE0NC544010

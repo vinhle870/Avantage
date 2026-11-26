@@ -1,0 +1,5 @@
+Captured: 2026-11-19T04:06:03Z
+Environment: Dev
+TC: AP2542_001 step 2 (click Send compliance documents on /quick-insurance-quote)
+GET https://v2dev.garantieavantageplus.ca/compliance-documents/send?redirectUrl=/quick-insurance-quote => 500
+Modal body after 15 s: "Loading..."

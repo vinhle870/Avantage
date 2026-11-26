@@ -61,6 +61,12 @@ name. Opened from Insurance Quick Quote, both are empty.
 > Log ID 24, Oct 2, 2026. Re-check before relying on a Dev send.
 > Filed as **AP-2542** (Critical / Highest, 2026-11-03T05:11Z) — relates to AP-2452 (a
 > different 500, on Send with a client name ≥ 256 characters, on Staging).
+>
+> **Dev — 2026-11-19 (AP-2542 re-test).** Unchanged: the send form still answers HTTP 500
+> from Insurance Quick Quote, from Quote Details (quote 6567), on direct load, and with
+> creditor forms GC6201MQ + GAP, GC960S:S30 only, and none. Newest Dev log row still Log ID
+> 24. Quote 6567 still exists on Dev. Dealer 1380 baseline on Dev re-confirmed: AP0001;
+> GC6201MQ:PM30, GC6201MQ:PM50, AVPG:TGGAP.
 
 ---
 

@@ -1,0 +1,3 @@
+AP2428_012 step 5 — Environment: Dev — captured 2026-11-23T12:20Z
+GET https://v2dev.garantieavantageplus.ca/quote/6917/permaplate-contract-download => 500
+Contract: PNA-0000000032 on quote 6917. The contract page /quote/6917/permaplate-contract shows no owner fields (it only embeds this same PDF URL).

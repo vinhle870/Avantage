@@ -1,0 +1,13 @@
+Capture time (UTC): 2026-11-24T03:03:50Z (approx.; contract page read after generation)
+Environment: Dev
+URL: /quote/7080/auto-shield-contract/2850
+Contract ID = 2850
+App Number = RHTWQ-2850
+Status Code = OPEN_SUBMITTED
+Vehicle stockNumber = STK2567015 (typed STK2567015)
+Vehicle inServiceDate = 2022-06-01T00:00:00 (typed 2022-06-01)
+Effective Date = 2026-11-24T03:03:17.049 (generation click 2026-11-24T03:03:17Z UTC = 2026-11-23 22:03:17 Montreal)
+Expiry Date = 2027-11-24T03:03:17.049
+PDF links host = autoshieldstorage.blob.core.windows.net/autoshieldcontarinertest (test storage, not opened)
+Esthetic protection row = PNA-0000000061
+Roadside row = Contract #2850

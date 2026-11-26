@@ -1,0 +1,21 @@
+AP2562_007 steps 3-5 — request lines (method, address, status only). Environment: Dev. Captured 2026-11-24T02:38:50Z-02:40:51Z
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout => [302] -> /quote/7067/checkout/vehicle [200] (price alert)
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout/client => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7067/checkout/client => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout/vehicle => [200]
+[GET] https://v2dev.garantieavantageplus.ca/vehicle/1505/edit?_locale=en => [200]
+[POST] https://v2dev.garantieavantageplus.ca/vehicle/1505/edit?_locale=en => [302]
+[GET] https://v2dev.garantieavantageplus.ca/vehicle/1505/details => [200]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout?_locale=en => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout/product/warranty => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7067/checkout/product/warranty => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout/product/permaplate => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7067/checkout/product/permaplate => [302]
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout => [200]   (Summary; alert "The quote could not be refreshed. Showing saved amounts. Reload the page to retry.")
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/checkout?_locale=en => [200]   (reload; same alert)
+[POST] https://v2dev.garantieavantageplus.ca/quote/7067/checkout => [302]   (the one "Generate Contract" click, 02:38:43Z)
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/details => [200]   ("The contracts have been generated successfully", 02:38:49Z)
+[GET] https://v2dev.garantieavantageplus.ca/warranty/880/pdf => [200] application/pdf
+[GET] https://v2dev.garantieavantageplus.ca/quote/7067/permaplate-contract-download => [200] application/pdf  (AP-2512 HTTP 500 not reproduced)

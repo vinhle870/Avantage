@@ -1,0 +1,12 @@
+AP2562_004 steps 3-4 — VIN left empty. Environment: Dev
+capture_time (save) = 2026-11-24T02:42:13Z (browser clock)
+url = https://v2dev.garantieavantageplus.ca/quote/7068/checkout/vehicle
+VIN field required attribute = true (form has novalidate, so the browser sends the form)
+error under VIN = "ERROR This value should not be blank." ; flash = none ; vehicle form still displayed = yes ; VIN value = ""
+capture_time (re-read) = 2026-11-24T02:42:21Z
+url = https://v2dev.garantieavantageplus.ca/quote/7068/details?_locale=en
+Vehicle card = "VIN: / Mileage: km / Designation:" (VIN empty)
+request lines (method, address, status):
+[GET] https://v2dev.garantieavantageplus.ca/quote/7068/checkout?_locale=en => [200]   (Summary step, no product on the quote)
+[GET] https://v2dev.garantieavantageplus.ca/quote/7068/checkout/vehicle => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7068/checkout/vehicle => [200]

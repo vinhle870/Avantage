@@ -237,6 +237,35 @@ residualAmount, `gapTerm`.
 > "Language: Français" (AP2410_003 step 5 screenshot). Recorded as a fact only — no source states which language the
 > quick-quote result should use.
 
+## 8. Dev, 2026-11-23 — Chubb contract detail page and cancel modal (AP-2536 run)
+
+Mapped live on **Dev** (dealer 1380) on 2026-11-23 by the AP-2536 execution (quotes 6935–6941). Facts only; what
+the page *should* show is still open on AP-2536 (Q-001).
+
+- **Quote page rows with a contract.** Gap Insurance and Creditors insurance rows show the contract number as a red
+  link (`rgb(219, 0, 29)`) with an external-link icon (`fal fa-external-link`), same tab: GAP →
+  `/quote/{id}/gap/insurance`, creditor → `/quote/{id}/chubb/insurance`. The download icon (`fal fa-download`,
+  `target=_blank`) stays beside it (`…/contract-pdf`). The row "⋯" menu is gone; the chevron expands the coverage
+  details (`#gapDetails`, `#chubbDetails`). Rows without a contract keep "⋯" → Edit · Generate Contract · Delete
+  (Delete = `/quote/{id}/cancel-product/gap` or `/cancel-product/creditors`).
+- **Contract detail page** `/quote/{id}/gap/insurance` (H1 "GAP insurance contract") and
+  `/quote/{id}/chubb/insurance` (H1 "Creditor insurance contract"): a red **"Cancel"** button in the page header, one
+  tab "Details", buttons "Quote" (→ `/quote/{id}/details`) and "Open PDF in new tab" (→ `…/contract-pdf`), and the
+  contract PDF embedded in an iframe. The contract number is not shown as page text. The embedded PDF answers HTTP
+  500 (known bug AP-2539). On a quote with no contract, or an unknown quote id, the address answers **HTTP 404**
+  "Page non trouvée" (no contract data, no Cancel).
+- **Cancel modal.** "Cancel" is a link `data-toggle=modal data-target=#myModal data-href=/quote/{id}/{type}/insurance/cancel`;
+  the modal loads by AJAX. Title "Cancel contract", label "Please provide a reason for cancellation*", one select
+  `form[cancelReason]` (no `required` attribute) with exactly five options, first one pre-selected, no empty choice:
+  Vehicle not delivered (`CANCEL_REASON_VEHICLE_NOT_DELIVERED`) · Warranty refused by the vehicle owner
+  (`CANCEL_REASON_WARRANTY_REFUSED`) · Warranty refused by the creditor or financial institution
+  (`CANCEL_REASON_WARRANTY_REFUSED_CREATOR_FINANCIAL`) · Warranty created in error
+  (`CANCEL_REASON_WARRANTY_CREATED_ERROR`) · Warranty is a test and not valid for sale
+  (`CANCEL_REASON_SPECIMEN_TEST_CONTRACT`). Then a "Save" button. No close (×) icon; **Escape** and a **click
+  outside** both close it without saving. "Save" was never clicked (AP-2536 Q-007 — it emails a real outside mailbox).
+- **Generate Contract.** Both builds still land on `/quote/{id}/details` with "Chubb insurance contract created
+  successfully" about 8 s after the click; numbers continued the Dev series (AVPG000088–090, AVP000195–197).
+
 ## 7. Sources
 
 Derived from Jira: AP-2400, AP-2405, AP-2410, AP-2431, AP-2436, AP-2437, AP-2449

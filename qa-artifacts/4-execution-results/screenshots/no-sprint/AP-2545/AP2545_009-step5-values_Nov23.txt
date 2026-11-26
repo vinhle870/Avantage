@@ -1,0 +1,27 @@
+capture_time_utc: 2026-11-23T14:46:18.398Z
+url: https://v2dev.garantieavantageplus.ca/quote/6973/road-side-protection-create-contract
+headings: H1 Road Side protection program / H4 Owner information / H4 Vehicle identification / H3 Program Summary / LEGEND Financing information
+{Owner information} First name [text, required] = Contract
+{Owner information} Last name [text, required] = Owner2545-009
+{Owner information} Address [text, required] = 200 Rue Test
+{Owner information} Address 2 [text] = Bureau 5
+{Owner information} City [text, required] = Montréal
+{Owner information} Province [select, required] = Québec
+{Owner information} Postal code [text, required] = H2X 1Y4
+{Owner information} Email [email, required] = client.stage.2545009@yopmail.com
+{Owner information} Home phone [text, required] = 514-555-1009
+{Owner information} Drivers license [text] = DL2545009
+{Owner information} Tax exemption band [text] = 
+{Vehicle identification} [vehicleVIN] [text, required] = 1FAHP35NX8W239204
+{?} [vehicleDeliveredAt] [text] = 2026-11-23
+{?} [purchaseDate] [text] = 2026-11-23
+{?} [salePrice] [text, required] = 250.00
+{?} [purchaseType] [select] = CASH
+{?} [financedAmount] [text] = 
+{?} [interestRate] [text] = 
+{?} [financingCompany] [select] = Choose
+{?} [stockNumber] [text, required] = 
+{?} [inServiceDate] [text, required] = 
+province options (e_contract[ownerProvince]): Choose | Québec | Ontario | British Columbia | Alberta | Manitoba | Saskatchewan | Nova Scotia | New Brunswick | Newfoundland and Labrador | Prince Edward Island | Northwest Territories | Yukon | Nanavut
+text on page: Indian status=false; Drivers license=true; FORM-L25=false; privacy policy=false; Date of birth=false; Tax exemption=true; Distributor=false; Co-owner=false; autoshield prod=false
+post-processed: rebuilt at 2026-11-23T14:52:12Z from the JSON-quoted browser_evaluate output (values unchanged; note added 2026-11-23 per R3 F-2)

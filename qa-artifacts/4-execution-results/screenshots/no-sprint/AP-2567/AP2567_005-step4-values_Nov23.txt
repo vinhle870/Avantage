@@ -1,0 +1,10 @@
+Capture time (UTC): 2026-11-24T02:55:24Z (POST at 02:55:09Z)
+Environment: Dev
+URLs: /quote/7071/checkout/vehicle (after save), /quote/7071/details?_locale=en, /vehicle/1509/details?_locale=en
+VIN typed = 2T1BURHE0NC567005
+checkout VIN field after save = 2T1BURHE0NC567005
+quote details VIN = 2T1BURHE0NC567005
+vehicle 1509 VIN = 2T1BURHE0NC567005
+flash after save = "Vehicle saved"
+alert after save = "vehicle.vehicle.kilometersThis value should not be blank."
+requests = POST /quote/7071/checkout/vehicle 302; GET /quote/7071/checkout 302; GET /quote/7071/checkout/vehicle 200

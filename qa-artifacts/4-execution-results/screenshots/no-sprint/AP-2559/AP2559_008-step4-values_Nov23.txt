@@ -1,0 +1,7 @@
+AP2559_008 step 4/5 — card headings read on every check-out page of quote 7050 (Dev). Captured 2026-11-24T02:02:05Z
+/quote/7050/checkout (Summary, step 4): H1 Checkout quote #7050 · H3 Vehicle · H3 Client · H3 Summary of products
+/quote/7050/checkout/vehicle: H3 Vehicle · H3 Summary of products
+/quote/7050/checkout/client: H3 Client · H3 Summary of products
+/quote/7050/checkout/product/warranty: H3 Extended warranty (fields Warranty date start, Financing company* = AutoCapital Canada) · H3 Summary of products
+Headings containing "financ" (visible or hidden): none. Text "Financing information" anywhere in main: none.
+Financing saved on the quote (step 2): AutoCapital Canada · 25,000.00$ · 60 months · 6.9900% · 494.91$ Monthly.

@@ -1,0 +1,5 @@
+AP2536_001 step 5 / AP2536_002 step 5 - contract pages (Environment: Dev) - captured 2026-11-23T13:29:55Z
+GET https://v2dev.garantieavantageplus.ca/quote/6935/gap/insurance                  200  (page, heading "GAP insurance contract")
+GET https://v2dev.garantieavantageplus.ca/quote/6935/gap/insurance/contract-pdf     500  (embedded PDF frame - AP-2539)
+GET https://v2dev.garantieavantageplus.ca/quote/6936/chubb/insurance                200  (page, heading "Creditor insurance contract")
+GET https://v2dev.garantieavantageplus.ca/quote/6936/chubb/insurance/contract-pdf   500  (embedded PDF frame - AP-2539; status from the 003 check of the same route)

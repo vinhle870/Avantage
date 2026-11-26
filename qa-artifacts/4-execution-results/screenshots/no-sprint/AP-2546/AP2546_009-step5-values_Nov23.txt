@@ -1,0 +1,24 @@
+Capture time: 2026-11-23T15:19:56Z (values read at about 15:19Z right after the submit; this file written at the time shown)
+Environment: Dev
+URL 1: https://v2dev.garantieavantageplus.ca/quote/6985/details (after POST /quote/6985/road-side-protection-create-contract => 302, about 10 s)
+Read from: the quote page DOM
+Flash = The Roadside protection coverage has been saved successfully
+Roadside Protection row = Contract #2833 (link /quote/6985/auto-shield-contract/2833), CA$250.00, download icon
+Financing company = FÉDÉRATION DES CAISSES DESJARDINS DU QUÉBEC
+Type = Financing
+Financed amount = 25,000.00$
+Residual = 0.00$
+Term = 60
+Interest rate = 6.9900%
+Payment amount = 494.91$ Monthly
+URL 2: https://v2dev.garantieavantageplus.ca/quote/6985/auto-shield-contract/2833 (HTTP 200)
+Read from: the contract details page text
+Contract ID = 2833
+App Number = RHTWQ-2833
+Status Code = OPEN_SUBMITTED
+Vehicle purchaseType = CASH
+Vehicle financedAmount = 25000
+Vehicle interestRate = 6.99
+Vehicle lenderId = (empty)
+Vehicle lender = (empty)
+PDF frame source = autoshieldstorage .../autoshieldcontarinertest/... (test storage container)

@@ -1,0 +1,5 @@
+AP2494_016 step 2-4 - Environment: Dev (v2dev) - captured 2026-11-19T06:24Z (every page of each result read through the page links)
+8W239204          -> GET /quotes?quote_search[keyword]=8W239204          : 18 pages, 174 rows, all 200; page links keep the keyword (&page=N); quote 6905 page 1 position 1; ids strictly descending
+1FAHP35NX8W239204 -> GET /quotes?quote_search[keyword]=1FAHP35NX8W239204 : 18 pages, 174 rows, all 200; quote 6905 page 1 position 1
+1fahp35nx8w239204 -> GET /quotes?quote_search[keyword]=1fahp35nx8w239204 : 18 pages, 174 rows, all 200; quote 6905 page 1 position 1
+All three results list the same 174 quote ids in the same order. Rows whose Vehicle cell is not "Ford Focus 2008 VIN: 1FAHP35NX8W239204": 0 in each result.

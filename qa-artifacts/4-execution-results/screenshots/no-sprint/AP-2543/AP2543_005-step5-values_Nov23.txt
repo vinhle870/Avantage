@@ -1,0 +1,10 @@
+AP2543_005 step 5 — contract 2824 after closing the "Cancel contract" modal with "No" (Environment: Dev)
+Captured: 2026-11-23T13:49:56Z (UTC), after reload (F5)
+URL = https://v2dev.garantieavantageplus.ca/quote/6945/auto-shield-contract/2824?_locale=en (GET => 200)
+Status Code (step 2, before the modal) = OPEN_SUBMITTED
+Status Code (step 5, after reload) = OPEN_SUBMITTED
+"Cancel" link present = true (href /quote/6945/auto-shield-contract/2824/cancel, data-toggle=modal)
+Red / danger badge present = false
+Cancellation info (cancelled at / by) present = false
+Requests sent when "No" was clicked = none (no POST to .../cancel)
+Quote page /quote/6945/details?_locale=en (GET => 200): Roadside row = "Contract #2824" link + CA$250.00 + download icon; fa-minus-circle marker = absent; word "Cancelled" = absent

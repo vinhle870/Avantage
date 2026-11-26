@@ -1,0 +1,8 @@
+AP2550_009 step 5 — saved values read back on Dev (Environment: Dev)
+Capture time: 2026-11-23T15:50:27Z (values read from the page within the preceding minute)
+Contract: AVP000200 on quote 6997 — flash "Chubb insurance contract created successfully" (submit to details in 7.9 s)
+URL /vehicle/1435/details: heading = Vehicle VIN:2T1BURHE0NC550909 (old 2T1BURHE0NC550009 not shown)
+URL /quote/6997/details: H1 = #6997 - Check Ux2550-009-Edit 2T1BURHE0NC550909; Vehicle card VIN = 2T1BURHE0NC550909 (recorded); Client card = Check Ux2550-009-Edit, 300 Rue Test, Laval Québec H2X 1Y4
+URL /quote/6997/details Financing card: Co-applicant = Coowner Coapp2550-009-Edit (Q-009 recorded)
+URL /quote/6997/client: First name = Check; Last name = Ux2550-009-Edit; City = Laval
+Contract page before edit: co-owner First name = Coowner, Last name = Coapp2550-009, Date of birth = 1987-03-20 (pre-filled)

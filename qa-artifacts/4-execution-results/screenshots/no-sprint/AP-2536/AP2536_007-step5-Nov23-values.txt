@@ -1,0 +1,5 @@
+AP2536_007 step 5 - values read after visiting the addresses of steps 2-3 (Environment: Dev)
+capture time: 2026-11-23T13:31:44Z
+URL: https://v2dev.garantieavantageplus.ca/quote/6939/details  (HTTP 200)
+Gap Insurance row       = "Gap Insurance CA$3,094.00" | "..." menu = present | row links = /quote/6939/gap-insurance, /quote/6939/insurance/create-contract/gap, /quote/6939/cancel-product/gap | contract number = none
+Creditors insurance row = "Creditors insurance - None Selected -" (not part of this case)

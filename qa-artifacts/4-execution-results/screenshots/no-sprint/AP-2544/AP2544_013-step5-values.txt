@@ -1,0 +1,10 @@
+Captured: 2026-11-23T14:23:35Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1401/details (other vehicle, VIN-B)
+before (step 1): heading Vehicle VIN:2T1BURHE0NC544001; Toyota Corolla 2023; Mileage 12000km; Designation PARTICULAR
+after (step 5): heading Vehicle VIN:2T1BURHE0NC544001; Toyota Corolla 2023; Mileage 12000km; Designation PARTICULAR
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1414/details (this case vehicle)
+heading = Vehicle VIN:2T1BURHE0NC544001 (was 2T1BURHE0NC544013)
+URL: https://v2dev.garantieavantageplus.ca/quote/6964/details
+Esthetic protection row = PNA-0000000046; flash = Esthetic protection contract generated successfully | Invoice #985 ($80) is created
+POST https://v2dev.garantieavantageplus.ca/quote/6964/permaplate-create-contract => 302
+Re-captured 2026-11-23T14:35:57Z (R3 round 1 F-2, read-only): GET https://v2dev.garantieavantageplus.ca/vehicle/1414/quotes => 200; heading = Vehicle VIN:2T1BURHE0NC544001; Quotes tab row = Vehicule Card2544-013 / client.stage.2544013@yopmail.com / VIN 2T1BURHE0NC544001 / Nov 23, 2026

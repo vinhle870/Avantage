@@ -1,0 +1,4 @@
+AP2562_002 steps 3-4 — request lines (method, address, status only). Environment: Dev. Captured 2026-11-24T02:33:45Z
+[GET] https://v2dev.garantieavantageplus.ca/quote/7063/checkout => [302]   (header "Generate Contract", step 3)
+[GET] https://v2dev.garantieavantageplus.ca/quote/7063/checkout/vehicle => [200]
+[POST] https://v2dev.garantieavantageplus.ca/quote/7063/checkout/vehicle => [200]   (step 4, "Next" clicked once with VIN empty)

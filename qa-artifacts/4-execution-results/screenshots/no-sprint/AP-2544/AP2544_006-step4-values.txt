@@ -1,0 +1,9 @@
+Captured: 2026-11-23T14:12Z  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1406/details
+heading = Vehicle VIN:2T1BURHE0NC544906
+details VIN = 2T1BURHE0NC544906 (was 2T1BURHE0NC544006 at step 1)
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1406/quotes
+quotes tab row = Vehicule Card2544-006 / VIN 2T1BURHE0NC544906 / AP-1017 option 1 Pending approval / Nov 23, 2026
+URL: https://v2dev.garantieavantageplus.ca/quote/6954/details
+Extended warranty row = APOP01-859, CA$1,500.00 (no menu)
+quote header = #6954 - Vehicule Card2544-006 2T1BURHE0NC544906

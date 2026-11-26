@@ -1,0 +1,10 @@
+AP2562_007 step 3 — client saved on the checkout. Environment: Dev
+capture_time (save) = 2026-11-24T02:37:45Z (browser clock)
+POST /quote/7067/checkout/client => 302 ; landed on /quote/7067/checkout/vehicle ; flash = "Client saved" (alongside the page alert "vehicle.vehicle.priceThis value should not be blank.")
+capture_time (re-read) = 2026-11-24T02:37:51Z
+url = https://v2dev.garantieavantageplus.ca/quote/7067/details?_locale=en
+Client card = Checkout Client2562-007 / 300 Rue Test / Montréal Québec / H2X 1Y4 / client.stage.2562007@yopmail.com / 514-555-0007
+capture_time (Summary) = 2026-11-24T02:38:35Z
+url = https://v2dev.garantieavantageplus.ca/quote/7067/checkout?_locale=en
+Client card = Checkout Client2562-007 300 Rue Test Montréal Québec H2X 1Y4 client.stage.2562007@yopmail.com 514-555-0007 514-555-1007
+home phone digits = 5145550007 (shown dashed) ; work phone digits = 5145551007 (shown dashed)

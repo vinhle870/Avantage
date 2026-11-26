@@ -1,0 +1,4 @@
+AP2560_011 step 3 — request lines (method, address, status only). Environment: Dev. Quote 7062.
+Captured 2026-11-24T02:25:39Z–02:25:42Z (save of the check-out Client step form with every client value for 011 except Email)
+POST /quote/7062/checkout/client => 200      (page stayed on /quote/7062/checkout/client; one message "Email: This value should not be blank." inside the Client card; no success message; no error page)
+Earlier in step 2: GET /quote/7062/checkout => 302 -> /checkout/vehicle (price flash) -> vehicle rule -> GET /quote/7062/checkout => 302 -> /quote/7062/checkout/client => 200; "Next" on the empty form (status not captured) showed 9 client messages

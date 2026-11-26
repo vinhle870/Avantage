@@ -1,0 +1,27 @@
+Capture time: 2026-11-23T15:20:57Z (values read at about 15:20-15:21Z right after the submit; this file written at the time shown)
+Environment: Dev
+Roadside page before submit: https://v2dev.garantieavantageplus.ca/quote/6986/road-side-protection-create-contract (GET 200)
+Pre-filled Financing company = FÉDÉRATION DES CAISSES DESJARDINS DU QUÉBEC - 450 Boul. de Maisonneuve Ouest 4e etage (option value 466)
+Chosen Financing company = BMO - 2 Place Laval, suite 270 (option value 469)
+Purchase type sent = CASH (pre-filled, not changed)
+Submit = POST /quote/6986/road-side-protection-create-contract => 302 -> /quote/6986/details (about 10 s)
+URL 1: https://v2dev.garantieavantageplus.ca/quote/6986/details
+Flash = The Roadside protection coverage has been saved successfully
+Roadside Protection row = Contract #2834 (link /quote/6986/auto-shield-contract/2834)
+Financing card: Financing company = FÉDÉRATION DES CAISSES DESJARDINS DU QUÉBEC
+Financing card: Type = Financing
+Financing card: Financed amount = 25,000.00$
+Financing card: Residual = 0.00$
+Financing card: Term = 60
+Financing card: Interest rate = 6.9900%
+Financing card: Payment amount = 494.91$ Monthly
+URL 2: https://v2dev.garantieavantageplus.ca/quote/6986/auto-shield-contract/2834 (HTTP 200)
+Contract ID = 2834
+App Number = RHTWQ-2834
+Status Code = OPEN_SUBMITTED
+Vehicle purchaseType = CASH
+Vehicle financedAmount = 25000
+Vehicle interestRate = 6.99
+Vehicle lenderId = 469 (the option value of "BMO - 2 Place Laval, suite 270" on the roadside page)
+Vehicle lender = (empty)
+PDF frame source = autoshieldstorage .../autoshieldcontarinertest/... (test storage container)

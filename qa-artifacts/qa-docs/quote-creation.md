@@ -575,6 +575,47 @@ Dev facts only; staging not checked. Dealer 1380, vehicle 915. Source:
   there.
 - Records made by AP-2496 on Dev: quotes 6484–6489 (clients `client.stage.961`–`966`); no contract created.
 
+### On Dev (v2dev) — "Download all documents", roadside row download and the dealer warranty cancel (AP-2496), mapped 2026-11-19 (AP-2496 s4 re-run)
+
+Dev facts only; staging not checked. Dealer 1380, vehicle 915. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2496_2026-11-19.md`.
+
+- **Still broken (2026-11-19):** `/quote/{id}/documents/download` returns HTTP 500 (French "Erreur" page) on quotes 6906, 6908,
+  6909, 6910 — with a warranty contract, with warranty + roadside contracts, and with no product (AP-2519 still open).
+- **The action** is unchanged: one link under Subtotal (last row of "Summary of products"), FR "Télécharger tous les documents",
+  `target="_blank"`. Shown on an **archived** quote that holds a contract (6912). **Hidden** on a quote whose only warranty
+  contract is cancelled (6911), on a quote with no product (6908), and after a Permaplate product with no contract is cancelled (6907).
+- **Roadside download icon on the quote row is broken:** `/quote/{id}/road-side-protection-contract-download` returns HTTP 500
+  (`text/html`) for every roadside contract tried — quotes 6909 (contract 2805), 6899 (2803), 6856 (2793), 6597 (2782). The same
+  contract's PDF opens from `/quote/{id}/auto-shield-contract/{contractId}` → "en" / "fr" links (`/auto-shield-contract-pdf?pdfLink=…`,
+  200 `application/pdf`, `inline; filename="autoShield.pdf"`), served from the AutoShield **test** container `autoshieldcontarinertest`.
+  The roadside contract details page also shows a **Cancel** button (not exercised).
+- **Roadside contract creation works (AP-2518 fixed):** `/quote/{id}/road-side-protection-create-contract` 200; with Stock number,
+  In service date `2008-06-01` and Home phone `514-555-0101` one submit → 302 after ~8 s → contract on the row.
+- **Warranty contract PDF** `/warranty/{id}/pdf`: 200 `application/pdf`, `inline; filename=contrat.pdf`, **3 pages** read with a PDF
+  reader (the raw `/Type /Page` count gives 5 — do not use it). Page 1 title "WARRANTY PROGRAM", pages 2–3 "GENERAL CONDITIONS OF
+  WARRANTY PROGRAM - CONTRACT". The program name ("Automation Test Program") and the term label ("20m/20000km") are **not printed**:
+  page 1 shows the term as "20 20000 km default 1" and the contract number (e.g. `26df1-856`) after "Merchant # NNNN".
+- **Dealer warranty cancel (AP-917) exists on Dev:** `/warranty/{id}` of a newly generated (not approved) contract shows "File a
+  claim", **Cancel** (`/warranty/{id}/cancel`) and "Request e-signature". Cancel opens modal "Cancel contract — Please provide a
+  reason for cancellation" with one select (Vehicle not delivered · Warranty refused by the vehicle owner · Warranty refused by the
+  creditor or financial institution · Warranty created in error · Warranty is a test and not valid for sale) and **Save** → flash
+  "The warranty is cancelled successfully"; the Cancel and File a claim links disappear; the contract is listed on
+  `/admin/warranty/cancelled`; the quote row shows "Cancelled". The cancelled PDF still has 3 pages, no longer prints the contract
+  number and prints "CANCELLED" instead (page 1 "Merchant # NNNN CANCELLED", pages 2–3 "Application # NNNN CANCELLED") — AP-708.
+- **Admin warranty details still show no quote id** for other dealers' contracts (842, 838, 833, 835 checked), so another
+  dealership's quote id cannot be found there either.
+- **Archive:** quote header **Archive** (`/quote/{id}/cancel`) opens modal "Archive quote for {client} — … Yes, archive the quote / No";
+  → flash "The quote has been archived", the quote is listed on `/quotes/archived`, and the header no longer shows Archive.
+- **A dealer warranty cancel creates a credit memo** (Dev, 2026-11-19 re-run): the Admin Cancelled tab row shows the contract's
+  invoice ("Paid") and a "Credit Memo #N — Applied to invoice" (26df1-856 → #964, 26df1-858 → #967); the merchant/application
+  number printed with "CANCELLED" differs per contract (1012, 1014).
+- **The roadside contract PDF** (contract details page "en" link, contract 2806) has 7 pages, page 1 "Road Hazard Protection UNLIMITED
+  Service Contract …", and carries none of the warranty PDF's headings, contract number or "CANCELLED".
+- Records made by this run: quotes 6906–6913 (clients `client.stage.2496001`–`2496004`, `2496006`, `2496007`, `2496007.1119`,
+  `2496010`), warranty contracts 26df1-853 … 26df1-858 (857 on the archived quote, 856 and 858 cancelled), AutoShield contracts 2805
+  (quote 6909) and 2806 (quote 6913).
+
 ### On Dev (v2dev) — inventory add-vehicle form and the add-extended-warranty modal's vehicle form (AP-2497), mapped 2026-11-02 (AP-2497 s4)
 
 Dev facts only; staging not checked. Dealer 1380. Source:
@@ -903,6 +944,47 @@ Dev facts only; staging not checked. Dealer 1380. Supersedes the "AP-2505 change
   VIN, email and last name); roadside products (CA$250.00, no contract) on all seven; GAP quote (no contract) on 6593; no
   financing on 6596. The inventory form accepted VINs already used by vehicles 1130–1135 (no duplicate-VIN refusal).
 
+### On Dev (v2dev) — the roadside contract page at the AP-2518 re-test, mapped 2026-11-19 (AP-2518 s4)
+
+Dev facts only; staging not checked. Dealer 1380. Adds to (does not replace) the 2026-11-07 section above. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2518_2026-11-19.md`.
+
+- **No HTTP 500.** `GET /quote/{id}/road-side-protection-create-contract` answered 200 from the ⋯ link and from a typed
+  address (with `?_locale=en`) on new quotes 6856, 6857 and on the older quote 6479 (one of the quotes in the AP-2518 report).
+- **Layout now (recorded, not judged):** left card "Owner information" (was "Owner identification"); right column a
+  "Vehicle identification" card ("{Make} · {Model} · {Year} · {VIN} · CA${price}"), then **"Program Summary"** (Road Side
+  Protection Option, Delivery date, Purchase date, Policy Sale price, Purchase type CASH, Financed amount, Interest rate,
+  Financing company, Stock number, In service date with the year hint) and a "Financing information" group; red
+  "Generate Contract" button. Home phone now pre-fills in the dashed form (`514-555-0518`).
+- **Submit:** Stock number + In service date (`yyyy-mm-dd`, same year as the vehicle) filled → `POST … => 302` →
+  `/quote/{id}/details` (about 20–30 s), green "The Roadside protection coverage has been saved successfully", row
+  "Contract #N". A VIN that already has contracts (1FAHP35NX8W239204: 2697, 2698) still gets a new one (2793) — no refusal.
+- **Add-roadside modal:** on vehicle 915 Make/Model start on "Choose" (VIN, Year pre-filled) although products are listed;
+  pick Make on the hidden native `quote_auto_shield_make_model[vehicleMake]` select, then Model, then Continue. Saving on a
+  VIN with contracts shows the warning "There’s already a contract created for the same VIN. Contract #2697, 2698" (three
+  times) above the success flash.
+- Records: see the execution log (quotes 6856, 6857; vehicle 1370; contracts 2793, 2794).
+
+### On Dev (v2dev) — the roadside contract page at the AP-2553 re-test, mapped 2026-11-19 (AP-2553 s4)
+
+Dev facts only; staging not checked. Dealer 1380. Adds to (does not replace) the AP-2518 section above. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2553_2026-11-19.md`.
+
+- **Section headings (2026-11-19):** H1 "Road Side protection program"; H4 "Owner information" (never "Owner identification");
+  H4 "Financing information" (only when the quote has a financing); H4 "Vehicle identification"; H3 **"Program Summary"**
+  (not "Product Summary"); red full-width "Generate Contract" button (`rgb(219, 0, 29)`) under the right column.
+- **Columns:** left = Owner information, then Financing information; right = Vehicle identification, then Program Summary.
+- **"Financing information" card:** collapsed resume line "{lender} · CA${amount} · {term} months · {rate}% · CA${payment} {frequency}"
+  with a "Financing details" toggle; expanded it is read-only text (Financing company, Creditor address, Net amount financed
+  including RDPRM, Payment frequency, Payment per period, Due type, Financing type, Loan term, Residual value, Interest rate).
+  Shown on a quote with a financing whether or not it has a GAP quote (observed 2026-11-19 on quotes 6874 and 6875; whether
+  it should show without GAP/Creditor insurance is open — AP-2546 vs AP-2559). On a quote with **no financing** there is no card, only
+  a bare empty legend "Financing information" (fieldset, marked required, no fields) at the bottom left of the page.
+- **Program Summary** still carries Purchase type (defaults CASH even with a financing), Financed amount, Interest rate and a
+  Financing company select (3 lenders, starts on "Choose") — the AP-2554 area.
+- A roadside-only quote with no financing opens the page at HTTP 200 with no refusal.
+- Records: vehicles 1375–1377, quotes 6874–6876 (see the execution log); no contract created.
+
 ### On Dev (v2dev) — creditor insurance quote after the AP-2410 fix, mapped 2026-11-08 (AP-2410 s4)
 
 Dev facts only; staging not checked. Dealer 1380, vehicle 915, quote 6696. Source:
@@ -947,3 +1029,374 @@ Dev facts only; staging not checked. Dealer 1380, vehicle 915, quote 6696. Sourc
   contract save (flash "Invoice #955 ($1000.00) is created", contract `26df1-851` on quote 6708). On
   2026-11-01 the same page saved without it. The ⋯ menu is a `[data-toggle=dropdown]` in the Extended
   warranty row; the top-bar "Generate Contract" link goes to `/quote/{id}/checkout` instead.
+
+### On Dev (v2dev) — quote list Contracts column, product modals and per-product contract pages, mapped 2026-11-19 (AP-2494 s4)
+
+Environment: Dev. Seen on vehicle 915 (Ford Focus 2008, VIN `1FAHP35NX8W239204`), quotes 6898–6905.
+
+- **Roadside add modal:** on vehicle 915 the red **+** of "Roadside Protection" opens straight on "Product info"
+  (5 tiers, first "Protection Hasards PNEU + ROUE | Standard | 12 months | 200$") and "Policy Sale price" —
+  there is no Make / Model / Year step any more. Save shows a warning listing every AutoShield contract on the
+  VIN (on 2026-11-19: "#2697, 2698, 2793, 2795, 2797, 2799, 2801, 2803") and the green saved flash.
+  *Current on Dev (2026-11-19, AP-2494 s5 note):* this bullet supersedes the "Add-roadside modal" bullet of the
+  AP-2518 section above (Make/Model on "Choose"). That one was seen at 04:21–04:29Z, this one later at
+  06:10–06:27Z on the same vehicle 915. If the Make/Model step appears again, pick Make, Model, Continue.
+- **Roadside contract page** `/quote/{id}/road-side-protection-create-contract`: HTTP 200 from the row's
+  ⋯ → Generate Contract; Financing company may stay "Choose" with Purchase type CASH; Stock number and an
+  In service date in the vehicle's year are enough. POST 302 after about 8 s → "Contract #NNNN". The contract
+  page `/quote/{id}/auto-shield-contract/{id}` shows "App Number: RHTWQ-{id}", status OPEN_SUBMITTED, and its
+  documents sit in the AutoShield storage container `autoshieldcontarinertest`.
+- **Permaplate (Esthetic protection):** after the contract is generated the dealer quote row shows the
+  contract number itself (link `/quote/{id}/permaplate-contract`, e.g. `PNA-0000000030`) and a download icon.
+- **Warranty contract page** shows a yellow note "The delivery date has passed the acceptable timeframe.
+  Please update the delivery data and the warranty start date" even on a quote created the same day; the
+  submit still works (contract `26df1-852`, invoice #958).
+- **Quotes list Contracts column:** each generated contract is one `<li>` of plain text in a `<ul>` (warranty
+  `26df1-…`, roadside id, `AVP…`, `AVPG…`, `PNA-…`), one per line, no link; a quote with none has an empty cell;
+  a product saved without a contract adds nothing. A saved sale (`Sale #…`) is **not** listed (open bug AP-2517).
+- **Search:** a GET keeps the keyword in page links (`?quote_search[keyword]=…&page=N`); the VIN search for
+  `1FAHP35NX8W239204` listed 174 quotes (18 pages) in any letter case; the archived tab searches only archived
+  quotes; an empty submit restores the full list; no clear control.
+- On a new quote every product row, Esthetic protection included, reads "- None Selected -".
+
+### On Dev (v2dev) — the Permaplate contract page and contract view at the AP-2428 re-run, mapped 2026-11-23 (AP-2428 s4)
+
+Environment: Dev. Vehicle 915, dealer 1380, quotes 6914–6919. Dev facts only; staging not checked.
+
+- **Owner card** (H4 still "Owner identification", AP-2555): fields First name*, Last name*, **Company** (prefilled with the
+  client's company — AP-2513 no longer reproduces), Address*, City*, **Province*** (drop-down, client's province selected —
+  AP-2514 no longer reproduces; "Nanavut" spelling, AP-2490), Postal code*, Email, **Home phone**, **Work phone** (client home
+  → Home phone, work → Work phone).
+- **Product Summary** (H3): Program Term, Start Date (= delivery date), End date (start + term), Financing company (required),
+  Selected protection products as a `<ul>` bullet list, "Total CA$N" — still no Cost Price / retail / tax lines. Changing the
+  owner Province does not change any amount.
+- **Quote page header "Generate Contract"** (→ `/quote/{id}/checkout`) is shown while the quote has a product without a
+  contract and disappears once the Permaplate contract exists.
+- **`/quote/new/client?fromVehicleId=915`** pre-fills the quote vehicle step with Delivered at = today and Price 20000.
+- **Contract view** `/quote/{id}/permaplate-contract` (the contract-number link): H1 "Esthetic protection contract", "Cancel"
+  (`/quote/{id}/permaplate-contract/cancel`, modal), tab "Details", buttons "Quote" and "Open PDF in new tab", and an
+  `<embed>` of `/quote/{id}/permaplate-contract-download` — **no owner, vehicle or amount fields**. The download still answers
+  HTTP 500 (AP-2512), so nothing on Dev shows a contract's stored owner address.
+- **Edited owner address is written back to the client:** after generating with Address changed on the contract page, the
+  quote's Client card and `/quote/{id}/client` show the new address (AP-2545 behaviour; Q-006's 2026-11-02 note is stale).
+- **Back after Generate Contract:** the browser Back button from the post-submit details page shows the details page again
+  (no form, no re-send prompt).
+- Records made by AP-2428 on Dev, 2026-11-23: quotes 6914 (PNA-0000000031, invoice 968), 6915 (no product), 6916 (product,
+  no contract), 6917 (PNA-0000000032, invoice 969), 6918 (PNA-0000000033, invoice 970), 6919 (PNA-0000000034, invoice 971);
+  invoices $258.69 each. Option 20 Dealer Cost changed and restored to 80.00.
+
+### On Dev (v2dev) — the GAP and creditor Generate Contract pages re-mapped, 2026-11-23 (AP-2504 s4)
+
+Supersedes the card layout of the 2026-11-03 Dev entry above for both pages; routes, submit and post-submit behaviour are unchanged.
+
+- **Routes and entry:** the Gap Insurance and Creditors insurance rows still offer "⋯" → Edit · Generate Contract · Delete; "Generate Contract" opens `/quote/{id}/insurance/create-contract/gap` (H1 "GAP insurance") and `/quote/{id}/insurance/create-contract` (H1 "Creditor Insurance") in the same tab. The quote header "Generate Contract" links to `/quote/{id}/checkout` (a separate route).
+- **Layout at 1280 × 800:** left column — "Vehicle identification" (collapsed: one line "Make · Model · Year · VIN · price"; chevron button with accessible name "Vehicle details" reveals a read-only list Kilometers, Year, Make, Model, Delivery date, Cylinders, Engine size, Engine size unit, Fuel type, Designation, Purchase price, Transmission, Condition, Turbo engine, 4x4, All Wheel Drive, and a **VIN text input** — the only vehicle input), "Owner identification" (inline inputs: First name*, Last name*, Company, Distributor name, Address*, Address 2, City*, Province*, Postal code*, Email*, Home phone*, Work phone*, Indian status certificate, Drivers license, Date of birth*), "Co-owner information" only with a co-applicant (inline inputs: First name, Last name, Date of birth, Address, Address 2, City, Province, Postal code, Phone). Right column — "Financing information" (collapsed one-line summary "Company · amount · months · rate · payment frequency"; chevron "Financing details" reveals a read-only list Financing company, Creditor address, Net amount financed including RDPRM, Payment frequency, Payment per period, Due type, Financing type, Loan term, Residual value, Interest rate — plain words "Monthly" / "Financing", no raw codes), then "Program Summary", then the "Generate Contract" button. On 2026-11-03 "Financing information" was in the left column and the owner card was "Owner information".
+- **Validation:** an emptied owner Last name keeps the page at its address and shows "This value should not be blank." at the field with a red count badge on the "Owner identification" card.
+- **After submit:** lands on `/quote/{id}/details` with "Chubb insurance contract created successfully"; the owner values typed on the page (e.g. Work phone) are saved to the quote's client. No invoice. Contract PDFs `/quote/{id}/gap/insurance/contract-pdf` and `/quote/{id}/chubb/insurance/contract-pdf` still return HTTP 500 (AP-2539). The GAP address on a quote with a GAP contract redirects to the details with "Creditor insurance already created" (AP-2540).
+- Records made by AP-2504 on Dev on 2026-11-23: quotes 6920–6924 (clients `client.stage.2504001/004/007/008/010.1123@yopmail.com`); co-applicant Coowner Coapp2504 on 6921; GAP contract **AVPG000087** (quote 6922); creditor contract **AVP000194** (quote 6924). GAP quotes without contract on 6920, 6921, 6923.
+
+### On Dev (v2dev) — cancelling an Esthetic protection contract from the dealer portal, mapped 2026-11-23 (AP-2535 s4)
+
+Dev facts only; staging not checked. Dealer 1380, vehicle 915, quotes 6925–6934. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2535_2026-11-23.md`.
+
+- **Quote row link:** the contract number `PNA-…` is a red link (rgb(219,0,29)) with a `fal fa-external-link` icon to
+  `/quote/{id}/permaplate-contract`, opened in the same tab; the download icon beside it opens the PDF (`target=_blank`).
+- **Contract page** `/quote/{id}/permaplate-contract`: H1 "Esthetic protection contract", red "Cancel" at the top right
+  (`/quote/{id}/permaplate-contract/cancel`), tab "Details", red "Quote" (→ `/quote/{id}/details`) and "Open PDF in new tab"
+  (`target=_blank`), `<embed>` of the PDF (still HTTP 500, AP-2512). No contract number on the page.
+- **Cancel modal** (loaded in place, URL unchanged): title "Cancel contract", label "Please provide a reason for
+  cancellation*", select `form[cancelReason]` (bootstrap-select) with exactly: Vehicle not delivered
+  (`CANCEL_REASON_VEHICLE_NOT_DELIVERED`, pre-selected) · Warranty refused by the vehicle owner · Warranty refused by the
+  creditor or financial institution · Warranty created in error · Warranty is a test and not valid for sale. No empty choice,
+  no close icon, no second button; **Escape** closes it without saving. Red "Save" posts to `/quote/{id}/permaplate-contract/cancel`.
+- **After Save:** back on the contract page with flash "The Esthetic protection contract is cancelled successfully" and a
+  yellow banner "Cancelled - <reason> (<Mon D, YYYY>)"; "Cancel" is removed. Quote row: `fal fa-minus-circle text-danger` icon +
+  "Cancelled" under the product line (the same markup as a cancelled extended warranty, e.g. quote 6911); link and PDF icon
+  stay; "Download all documents" disappears when this was the quote's only contract; Subtotal still counts the amount.
+  The Admin contract page `/admin/permaplate-contract/{n}` shows no cancel data; reason and date are shown only on the dealer
+  contract page; the cancelling user is shown nowhere.
+- **Stale "Cancel"** (page opened before the cancel): GET `…/cancel` → 302 → the contract page, drawn inside the modal with
+  its banner and no Save — no second cancel.
+- **Paid contract** (invoice paid in full through Admin "Add payment"): the contract page offers **no "Cancel"** and no message.
+- **No contract yet:** `/quote/{id}/permaplate-contract` answers HTTP 404 ("Page non trouvée", French even with `?_locale=en`).
+- **Session language** is shared by the Dealer and Admin portals: `?_locale=…` on one switches the other.
+- Records made by AP-2535 on Dev, 2026-11-23: quotes 6925–6934 (clients `client.stage.2535001`–`2535010@yopmail.com`);
+  contracts PNA-0000000035 (6925) to PNA-0000000043 (6934), none on 6933 (product only). **Cancelled:** PNA-0000000040 (6930),
+  -41 (6931), -42 (6932). PNA-0000000043 (6934) is paid. Do not reuse these for another ticket.
+- *Added 2026-11-23 (AP-2535 R3 F-3), Dev:* the Admin contract page `/admin/permaplate-contract/{n}` embeds the contract PDF and it
+  **renders** there (`permaplate-40.pdf`, 5 pages, for PNA-0000000040), while the dealer address
+  `/quote/{id}/permaplate-contract-download` answers HTTP 500 for the same contract (AP-2512).
+
+### On Dev (v2dev) — the roadside contract page "Cancel" modal and wrong addresses, mapped 2026-11-23 (AP-2543 s4)
+
+Dev facts only; staging not checked. Dealer 1380, vehicle 915, quotes 6942 and 6944–6948. Adds to (does not replace) the
+AP-2505, AP-2518 and AP-2494 sections above. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2543_2026-11-23.md`.
+
+- **Quote row link:** "Contract #N" is a red link (rgb(219,0,29)) with a `fal fa-external-link` icon to
+  `/quote/{id}/auto-shield-contract/{N}`, no `target` (same tab); the row shows no status.
+- **Contract page** `/quote/{id}/auto-shield-contract/{N}`: H1 "Roadside protection contract"; top buttons "Back"
+  (→ `/quote/{id}/details`), red **"Cancel"** (`a.btn.btn-primary`, href `/quote/{id}/auto-shield-contract/{N}/cancel`,
+  `data-toggle="modal" data-target="#myModal"`), "en" and "fr" PDF links. Below: "Contract ID", an embedded PDF iframe, then
+  the AutoShield field list incl. **"Status Code"** (OPEN_SUBMITTED for every contract on the dealer list, 2026-11-23). No
+  "Details" tab, no "Quote" or "Open PDF in new tab" button.
+- **"Cancel" modal** (GET `…/{N}/cancel` loaded into `#myModal`, URL unchanged): H1 "Cancel contract", label "Are you sure you
+  want to cancel this contract?", red **"Submit"** (`button#form_save`, POSTs `form` to `/quote/{id}/auto-shield-contract/{N}/cancel`)
+  and **"No"** (link, `data-dismiss="modal"`). No reason field. "No", **Escape** and a click on the backdrop each close it
+  without any POST. **"Submit" not yet pressed on Dev** (AP-2543 Q-001 — keep it that way until Q-001 is settled).
+- **Wrong addresses:** a contract id under another quote of the same dealer, and an unknown contract id, both answer
+  **HTTP 404** "Page non trouvée — Désolé, la page recherchée est introuvable" (French even with `?_locale=en`), no redirect.
+- **Dealer list** `/road-side-protection-contracts` is paginated (10 per page; 19 contracts on 2026-11-23, 2 pages, `?page=2`).
+- **Add-roadside modal on vehicle 915:** opens straight on "Product info" (no Make/Model step), as in the AP-2494 note.
+  Generate Contract took 6–7 s (POST 302 → `/quote/{id}/details`).
+- Records made by AP-2543 on Dev, 2026-11-23: quotes 6942, 6944, 6945, 6946, 6947, 6948 (clients
+  `client.stage.2543001/002/005/003/003b/009.{HHMMSS}@yopmail.com`); **open** AutoShield contracts 2822 (6942), 2823 (6944),
+  2824 (6945), 2825 (6946), 2826 (6948); 6947 has a product only. None voided. Do not void them for another ticket.
+
+### On Dev (v2dev) — the vehicle card on all five Generate Contract pages and the AP-2544 saves, mapped 2026-11-23 (AP-2544 s4)
+
+Dev facts only; staging not checked. Dealer 1380, vehicles 1401–1414, quotes 6949–6964. Adds to (does not replace) the
+AP-2503, AP-2504, AP-2518 and AP-2553 sections above. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2544_2026-11-23.md`.
+
+- **Vehicle card, all five pages:** H4 **"Vehicle identification"** (never "Vehicle information"), collapsed on load with a
+  chevron button "Vehicle details" and a summary line "Make · Model · Year · VIN · CA$price". Expanded: every value is read-only
+  text (no select, no tick-box) and **VIN is the only input**. The price is the **quote's** vehicle price (CA$22,000 when the
+  inventory price is CA$18,000) on all five pages — Esthetic included (AP-2556 not seen on 2026-11-23).
+  Labels: Kilometers ("Odometer at delivery" on Esthetic, "Mileage" on Roadside), price "Vehicle Price" (warranty, Esthetic) /
+  "Purchase price" (GAP, creditor, roadside). Extras: Delivery date (warranty, Esthetic, GAP, creditor), Diesel and Injection
+  (Esthetic).
+- **Column:** warranty, Esthetic, GAP and creditor — left column, above the owner card. Roadside — **right** column above H3
+  "Program Summary"; the owner card ("Owner information") is alone on the left.
+- **In service date:** **no input** on the warranty, Esthetic, GAP and creditor pages (2026-11-23). Roadside — input
+  `quote_auto_shield_create_contract[inServiceDate]` in "Program Summary" only (empty on load, hint "The date must be the same
+  year as the vehicle's year."); Delivery date and Purchase date inputs are also in "Program Summary", both pre-filled with the
+  quote delivery date.
+- **Validation:** a blank VIN comes back at the same address with "ERROR This value should not be blank." under the VIN inside
+  the vehicle card and a red count on that card (Esthetic, roadside). A blank roadside In service date: same message under the
+  date in "Program Summary". No contract is created by a refused submit.
+- **VIN save:** a VIN changed on the warranty or roadside page is written onto the inventory vehicle (`/vehicle/{id}/details`
+  heading changes; the Quotes tab still lists the quote) and shows on a new quote built from that vehicle. A VIN that another
+  inventory vehicle already holds is accepted on the Esthetic page and copied onto this vehicle — two vehicles then share it;
+  the other vehicle is unchanged.
+- **Roadside delivery date:** a Delivery date typed as 2026-11-10 was saved on the quote vehicle as **2026-11-09** (quote 6961,
+  AP2544_012 FAIL). The typed Purchase date is shown nowhere afterwards; the AutoShield contract page lists no purchase or
+  delivery date.
+- **Roadside add modal on a new 2022 Corolla:** opens on the Make/Model step (pick Toyota on the native select, then Corolla,
+  Continue) — unlike vehicle 915, which opens on "Product info".
+- **Dealer invoice list:** `/invoice/all` lists each Esthetic and warranty invoice (Esthetic "$80" flash = "$91.98" with tax).
+
+### On Dev (v2dev) — the owner card on all five Generate Contract pages and the client update, mapped 2026-11-23 (AP-2545 s4)
+
+Dev facts only; staging not checked. Dealer 1380, vehicle 915, quotes 6965–6976. Adds to (does not replace) the AP-2503,
+AP-2504, AP-2505, AP-2428 and AP-2544 sections above. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2545_2026-11-23.md`.
+
+- **Client form** `/quote/{id}/client` (reference): Email*, First name*, Last name*, "Secondary owner or company", Distributor name,
+  Address*, Address2, City*, Province* (select, 14 options ending "Nanavut"), Postal code*, Tel home*, Tel work*, Indian status
+  certificate, Drivers license, FORM-L25 checkbox*, "Send a copy of the privacy policy to the client's email address" checkbox.
+  **The privacy-policy box is stored** (reads ticked after save and after every generation).
+- **Owner card per page (2026-11-23):** warranty — H4 "Owner identification"; First name, Last name, Company, Address, Address 2, City,
+  Province (select), Postal code, Email, Home phone, Work phone, Indian status certificate, Drivers license; **no Distributor name**.
+  Esthetic — "Owner identification"; First name, Last name, Company, Address, City, Province (select), Postal code, Email, Home phone,
+  Work phone (Email and phones not marked required); **no Address 2, no Distributor name**, no ISC/DL. GAP and creditor —
+  "Owner identification"; all client inputs incl. Distributor name and Address 2, plus ISC, DL and a required **Date of birth**
+  (date input, pre-filled from the financing applicant). Roadside — **"Owner information"**; First name, Last name, Address,
+  Address 2, City, Province (select), Postal code, Email, Home phone, Drivers license, **Tax exemption band**; **no Company, no
+  Distributor name, no Work phone**. No page shows either checkbox. Every shown input is pre-filled from the client and editable.
+- **Client update:** a successful Generate Contract on any of the five pages writes every owner value edited on the card to the
+  quote's client (Last name, Company, Address, City, Province, Postal code, Work phone checked); values not on the card (Address2 on
+  Esthetic, Company/Work phone on roadside) and ISC, DL and both checkboxes are left unchanged. A second product's page then pre-fills
+  the updated values (warranty → Esthetic on quote 6976).
+- **Refused submit (warranty, emptied Last name):** POST 200, same address, "ERROR This value should not be blank." under Last name and
+  a red count "1" on the owner card; the client is not changed.
+- **Roadside "+" modal on vehicle 915 (14:41Z):** a VIN/Make/Model/Year block sits above "Product info"; picking the tier and price and
+  "Save" was enough. Same-VIN warning now lists 16 contracts (#2697 … #2826).
+- Records made by AP-2545 on Dev, 2026-11-23: quotes 6965–6976 (clients `client.stage.2545001`–`2545012@yopmail.com`); contracts
+  26df1-861 (6966, invoice #986), PNA-0000000047 (6968, invoice #987), AVPG000092 (6970), AVP000199 (6972), AutoShield 2832 (6974,
+  open), 26df1-862 (6976, invoice #988). Do not edit their clients for another ticket.
+
+### On Dev (v2dev) — the "Financing information" card on all five Generate Contract pages, mapped 2026-11-23 (AP-2546 s4)
+
+Dev facts only; staging not checked. Dealer 1380, vehicles 1415–1425, quotes 6977–6987. Adds to (does not replace) the AP-2503,
+AP-2504, AP-2544, AP-2545 and AP-2553 sections above. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2546_2026-11-23.md`.
+
+- **Warranty, Esthetic, GAP, creditor (2026-11-23):** H4 **"Financing information"** is the first card of the **right** column
+  (above "Product Summary" / "Program Summary") whenever the quote has a financing — **the Esthetic page now has it too**. On load:
+  a bold resume "{company} · CA${amount} · {term} months · {rate}% · CA${payment} {frequency}" and the detail block collapsed
+  (`.collapse`, ids `warranty_finalize_financingInformation_financing_details`, `permaplate_contract_financingInformation_financing_details`,
+  `insurance_chubb_contract_financing_details`). The reveal control is an **icon-only chevron** button (`fal fa-chevron-down`,
+  `aria-label` / `title` "Financing details") — **no "More" text** (AP-2546 AC 2 fails). Open: Financing company, Creditor address,
+  Net amount financed including RDPRM, Payment frequency, Payment per period, Due type, Financing type, Loan term, Residual value,
+  Interest rate — plain words, no raw codes. A second click closes it again. No card at all on a quote without financing (warranty).
+- **Refused submit (Esthetic, blank Product Summary Financing company):** POST 200, same address, the card comes back collapsed with
+  its values; red count "1" is drawn on **both** "Financing information" and "Product Summary" (the field's form name sits under
+  `financingInformation`).
+- **Roadside:** left column H4 "Owner information", then H4 **"Financing information"** — the same collapsed resume card with the
+  "Financing details" chevron; right column "Vehicle identification" then H3 "Program Summary" with **Purchase type (CASH on a financed
+  quote)**, Financed amount (= quote amount), Interest rate (= quote rate) and Financing company (roadside list Desjardins 466 / BMO 469
+  / Banque Scotia 479 — **pre-selected from the quote's lender** when the quote lender is on that list; not required, no `*`). All four
+  are enabled and editable (AP-2554 area). No financing → amount and rate empty, CASH, "Choose", and only a bare legend "Financing
+  information" at the bottom left.
+- **Roadside submit:** an empty Financing company is **accepted** (contract created, lenderId empty). A chosen lender is sent to
+  AutoShield as **`lenderId` = the roadside option value** (469 for BMO); the contract page's "Vehicle lender" name stays empty and
+  "purchaseType" is whatever the page held (CASH by default). The quote's own financing is never changed by the roadside page.
+- Records made by AP-2546 on Dev, 2026-11-23: vehicles 1415–1425 (VINs `2T1BURHE0NC546001`–`…546011`), quotes 6977–6987 (clients
+  `client.stage.2546001`–`2546011@yopmail.com`), Esthetic contract **PNA-0000000048** (6983, invoice #989), AutoShield **2833** (6985,
+  no lender) and **2834** (6986, lender BMO), both open. Do not reuse them for another ticket.
+
+### On Dev (v2dev) — the five Generate Contract pages after AP-2550 (VIN, error counts, summaries, owner editing), mapped 2026-11-23 (AP-2550 s4)
+
+Dev facts only; staging not checked. Dealer 1380, vehicles 1427–1439, quotes 6989–7001. Adds to (does not replace) the AP-2503,
+AP-2504, AP-2544, AP-2545 and AP-2546 sections above. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2550_2026-11-23.md`.
+
+- **VIN hidden on all five pages:** the VIN input sits behind the "Vehicle details" chevron of "Vehicle identification" on
+  warranty, Esthetic, GAP, creditor and roadside (GAP and creditor too, unlike 2026-11-03). A blank VIN is refused (POST 200, same
+  address, "ERROR This value should not be blank.") and the card **comes back open** with the error and a red count "1" — no click
+  needed. When the VIN is valid and another card errs, the vehicle card comes back **collapsed** with no count; its summary line
+  shows the typed VIN.
+- **Counts per card:** each card with errors shows a red badge equal to its own messages (warranty: vehicle 1, owner 2, Product
+  Summary 1; GAP: owner 1, co-owner 1). Error-free cards show nothing. Exception: an empty Financing company on a financed
+  warranty quote also puts a "1" on the collapsed, message-free "Financing information" card.
+- **Summaries:** warranty and Esthetic — H3 "Product Summary"; GAP, creditor, roadside — H3 "Program Summary". Warranty: Program
+  Term, Program, Term, Start Date (input), End date, Financing company (select), Sale Price, Cost, Commission. Esthetic: Program Term,
+  Start Date (text), End date, Financing company, Selected protection products, Total. GAP/creditor: Form, Rate table, Language,
+  Tax exempt and the coverage table (no inputs). Roadside: option, Delivery date and Purchase date (inputs, pre-filled with the quote
+  delivery date), Policy Sale price, Purchase type, Financed amount, Interest rate, Financing company, Stock number, In service date.
+  The warranty Delivery date is read-only text in the vehicle card.
+- **Saves:** a VIN changed on any of the five pages is written to the inventory vehicle (`/vehicle/{id}/details` heading) and the
+  quote's vehicle row shows it too; owner Last name / City go to the quote client; a co-owner Last name edited on the GAP or creditor
+  page goes to the quote's co-applicant. A refused submit keeps a typed VIN. Make/model are not re-decoded.
+- **After a contract exists:** the warranty address still opens the page with an editable owner card and a live "Generate Contract"
+  button; Esthetic, GAP and creditor addresses redirect to the quote ("Creditor insurance already created" on GAP and creditor);
+  the roadside address redirects to `/quote/{id}/auto-shield-contract/{contractId}`.
+- **Warranty page alert:** "The delivery date has passed the acceptable timeframe. Please update the delivery data and the warranty
+  start date" showed on every warranty page on 2026-11-23 with a same-day delivery date; contracts were still created.
+- **Quote page co-applicant block:** shows "Date Of Birth : Thursday, March 19, 1987", "ken@nekken.ca", "514-690-6330" for a
+  co-applicant entered as 1987-03-20 with phone 514-555-0551 (before any contract).
+
+### On Dev (v2dev) — the quote check-out wizard (header "Generate Contract" → one submit), mapped 2026-11-23 (AP-2551 s4)
+
+Dev facts only; staging not checked. Dealer 1380, quotes 7004–7010 (Toyota Corolla 2022, 15000 km). Replaces the 2026-11-15
+note above that showed `/quote/{id}/checkout` with only Vehicle and Client cards (that quote had nothing left to contract).
+
+- **Header button:** "Generate Contract" (red `btn btn-primary`) sits between "Back" and "Send compliance documents" and links to
+  `/quote/{id}/checkout`. It is shown only while the quote has at least one product without a contract: absent on a quote with no
+  product (7005), still shown after one product of three was contracted (7010), gone once every product has a contract.
+- **`GET /quote/{id}/checkout` → 302** to the first product step that still needs data, else to the Summary. H1 "Checkout quote
+  #{id}", "Back" → details, step bar **Vehicle · Client · Products · Summary**; right column "Summary of products" (each
+  product row with an "Edit" pencil to its step; a contracted product shows its contract link and no Edit).
+- **Product steps** `/quote/{id}/checkout/product/{warranty|permaplate|roadside}` — one form per step (`checkout_product_save[…]`),
+  buttons "Previous" and **"Next"**; Next POSTs to the step address and only saves the step (302 to the next step / Summary,
+  flash "Roadside Protection saved"). Errors keep the dealer on the step with a red box listing "Field: message" and
+  "ERROR This value should not be blank." under each field; nothing is contracted.
+  - warranty: Warranty date start, **Financing company*** (pre-selected from the quote financing; "Choose" when the quote has none);
+    hidden vehicle / owner fields carried in the form.
+  - permaplate: **Financing company***.
+  - roadside: Delivery date, Purchase date, **Policy Sale price***, **Purchase type*** (CASH on a financed quote — AP-2554),
+    Financed amount, Interest rate, Financing company (AutoShield lender list, no AutoCapital Canada, not required),
+    **Stock number***, **In service date*** ("The date must be the same year as the vehicle's year.").
+  - GAP and creditor insurance ask for nothing at check-out.
+- **Summary** `/quote/{id}/checkout`: cards Vehicle, Client (and Financing when the quote has one — not shown on 7010), the
+  summary, and a full-width red **"Generate Contract"** submit. One click → `POST /quote/{id}/checkout` → 302 →
+  `/quote/{id}/details` with "The contracts have been generated successfully" (about 10–30 s with an AutoShield product).
+  Contracts made in one submit on quote 7009: warranty `26df1-865`, Esthetic `PNA-0000000050`, AutoShield #2839, GAP
+  `AVPG000094`, creditor `AVP000201`; no invoice message. A product contracted before check-out is not contracted again (7010).
+- **Warranty number prefix:** contracts on the "Automation Test Program" come out as `26df1-NNN`; the same numbering
+  sequence gave `APOP01-863/864` on "Garantie de base AP" earlier the same day.
+- **After generation** the header no longer shows "Generate Contract", but `/quote/{id}/checkout` opened by address still shows
+  the Summary with every contract number and an **enabled "Generate Contract"** (not clicked — effect unknown).
+- AutoShield contracts made from the check-out have PDF links on AutoShield's test storage (`…/autoshieldcontarinertest/…`).
+
+### On Dev (v2dev) — financing card on the check-out wizard Summary, mapped 2026-11-23 (AP-2559 s4)
+
+Dev facts only; staging not checked. Dealer 1380. Seen on three quotes only — quotes 7050–7052 — not a general rule. Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2559_2026-11-23.md`.
+
+- **Quote 7050** (financing AutoCapital Canada + Extended warranty, no GAP / Creditor): `/quote/7050/checkout` opened the Summary
+  step with cards Vehicle, Client and Summary of products; no financing card on the Summary, Vehicle, Client or warranty step.
+- **Quote 7051** (Extended warranty only, no financing): `/quote/7051/checkout` answered 302 to `/checkout/product/warranty`
+  (Financing company* empty); no financing card on the warranty, Client or Vehicle step.
+- **Quote 7052** (financing + Extended warranty + GAP quote): the Summary showed a card headed **"Financing"** (H3) —
+  "AutoCapital Canada - Financing (60 months)", Type Financing, Financed amount 25,000.00$, Residual 0.00$, Term 60,
+  Interest rate 6.9900%, Payment amount 494.91$ Monthly. No card headed "Financing information".
+- On all three the Summary / quote page showed "Delivery date: Nov 23, 2026" although no delivery date was entered.
+- Records: vehicles 1488–1490, quotes 7050–7052 (AP-2559); no contract created.
+
+### On Dev (v2dev) — the check-out Client step and client errors, mapped 2026-11-23 (AP-2560 s4)
+
+Dev facts only; staging not checked. Dealer 1380, quotes 7053–7062. Source: `qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2560_2026-11-23.md`.
+
+- **Entry for a quote built by "Create a quote":** the vehicle has no price, so `/quote/{id}/checkout` 302s to `/checkout/vehicle` with a
+  page alert holding a raw key, `vehicle.vehicle.priceThis value should not be blank.` (`vehicle.vehicle.VINThis value should not be blank.`
+  when the VIN is empty). The Vehicle step shows only VIN* and Delivery date (pre-filled with today); its "Next" saves but stays there while the
+  price is missing. The price is set on `/vehicle/{id}/edit`, which also requires Cylinders and Engine size and refuses to save without a VIN.
+- **Client step** `/quote/{id}/checkout/client` (reachable by address even while the Vehicle step is incomplete): card **"Client"** (H3) with the
+  form open on the page — `checkout_client[email, firstName, lastName, company, distributorName, address, address2, city, province, postalCode,
+  telHome, telWork, indianStatusCertificate, driversLicense]`, 14 inputs, no consent checkbox — and "Previous" / "Next". No add / edit control,
+  no modal. Right column "Summary of products". The full client form `/quote/{id}/client` has 16 inputs (the same 14 + FORM-L25 consent + send policy).
+- **"Next" with missing values:** `POST /quote/{id}/checkout/client` → 200, one "ERROR This value should not be blank." under each missing field
+  inside the Client card (9 when empty: Email, First name, Last name, Address, City, Province, Postal code, Home phone, Work phone). No count badge,
+  no page alert, nothing saved. Work phone and Email are both required here and on `/quote/{id}/client`.
+- **"Next" with a complete client:** → 302 → `/quote/{id}/checkout` → the next incomplete step (Extended warranty, or Vehicle when the VIN is still
+  empty) with the flash **"Client saved"**. The quote's own client is updated (`/details` and `/client` show the same values; consent stays unticked).
+  A quote whose client is complete skips the Client step. Postal code `12345` is accepted by both forms.
+
+### On Dev (v2dev) — check-out wizard on vehicle-first quotes, mapped 2026-11-23 batch (AP-2562 s4, run 2026-11-24T02:32–02:43Z UTC)
+
+Dev facts only; staging not checked. Dealer 1380, quotes 7063–7068 (vehicles 1501–1506). Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2562_2026-11-23.md`. Seen on these quotes only.
+
+- **"Create a quote" saves a quote with an empty VIN** (7063, 7064, 7068): the vehicle shows "VIN:" empty.
+- **A quote with no product** has no header "Generate Contract"; `/quote/{id}/checkout` opened by address goes straight to the
+  **Summary** step (cards Vehicle "Edit" → `/checkout/vehicle`, Client "Edit" → `/checkout/client`) with an **enabled "Generate
+  Contract"** button even while the VIN and the client are missing (not clicked). After a VIN or client save there, the step's
+  "Next" (`POST` → 302) returns to the Summary with the flash "Vehicle saved" / "Client saved".
+- **Empty VIN, "Next" on the Vehicle step:** `POST /quote/{id}/checkout/vehicle` → 200, "ERROR This value should not be blank."
+  under VIN (the form has `novalidate`), nothing stored. **Empty Email on the Client step:** `POST …/checkout/client` → 200, the
+  error under Email only, the other typed values kept in the form, no client stored.
+- **Warranty modal on a vehicle-first vehicle** (no mileage): "There are no eligible program for the vehicle" plus a Vehicle block
+  asking for Kilometers* and Fuel type* → "Update vehicle" shows the programs. Opening `/quote/{id}/warranty/edit` by address shows
+  only that alert.
+- **Summary alert** "The quote could not be refreshed. Showing saved amounts. Reload the page to retry." on 7067 (Extended warranty
+  + Esthetic protection, financing company chosen on the steps); it stayed after one reload; no failing request; generation worked.
+- **One Summary "Generate Contract" on 7067** → `POST /quote/7067/checkout` → 302 → details in about 6 s: warranty `26df1-880`,
+  Esthetic `PNA-0000000060`, no invoice message. Both PDFs (`/warranty/880/pdf`, `/quote/7067/permaplate-contract-download`)
+  answered 200 and print the client saved on the check-out Client step (name, address, both phones, email). The quote then shows a
+  Financing card "AutoCapital Canada" (from the steps' required Financing company select).
+- Contract dates: warranty "Start Date: 2026-11-23"; Esthetic delivery and start date 2026-11-24 (its step's hidden delivery date
+  was pre-filled 2026-11-24 at 21:38 Montréal time on 2026-11-23).
+
+### On Dev (v2dev) — check-out wizard steps seen by AP-2567 s4, mapped 2026-11-23 batch (run 2026-11-24T02:48–03:04Z UTC)
+
+Dev facts only; staging not checked. Dealer 1380, quotes 7069–7080 (vehicles 1507–1518). Source:
+`qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2567_2026-11-23.md`. Seen on these quotes only.
+
+- **Vehicle step lock on "Create a quote" quotes:** with the VIN set, `/checkout/vehicle` shows the alert
+  `vehicle.vehicle.kilometersThis value should not be blank.` (AP-2560 saw `…price…`). The step offers only VIN and Delivery date;
+  "Next" saves ("Vehicle saved") and 302s back to the same step. The step bar items are not links; only "Back" and "Next" are offered.
+  `/quote/{id}/checkout/client` still opens by address, and there the step bar ticks Vehicle as done.
+- **Client "Add" on the details page** (`/quote/{id}/client?redirect=…`) opens a **"Client" modal** on the details page (16 inputs incl.
+  FORM-L25 consent); its Save returns to details with "Client saved".
+- **Product steps on arrival show no field errors** — only the `*` markers (roadside Stock number*, In service date*; Esthetic
+  Financing company*). Errors appear after "Next": red box "In service date: This value should not be blank." plus the message under the field.
+- **Products step submit is "Next"**; the Summary row "Edit" pencil (`/checkout/product/roadside`) reopens a step. A hidden (`d-none`)
+  `checkout_product_save[roadside][generateContract]` submit sits in the roadside form.
+- **One Summary "Generate Contract" on 7080** (Esthetic + Roadside) → `POST /quote/7080/checkout` 302 → details in 6.5 s, "The contracts
+  have been generated successfully": Esthetic `PNA-0000000061`, AutoShield #2850 (App Number RHTWQ-2850, OPEN_SUBMITTED; Stock number and
+  In service date on `/quote/{id}/auto-shield-contract/{id}` match the step values; Effective Date = the UTC timestamp of the click).
+  The 7080 Summary showed "The quote could not be refreshed…" with no failing request. The Esthetic contract page embeds the PDF
+  (`/permaplate-contract-download` answered 200).
+
+- **Re-run 2026-11-24T03:20–03:27Z UTC (AP-2567 s4, R3 F-6 — adds to the "Vehicle step lock" bullet above, which stays as written):**
+  fields set before the check-out, and what Step 1 did then. Quote 7083 (vehicle 1521, no VIN): Kilometers 15000 + Fuel type GASOLINE
+  through the Extended warranty modal's "Update vehicle" (accepted without a VIN, "Vehicle saved"), and Price 25000 on `/quote/{id}/vehicle`
+  → Step 1 showed only the VIN alert; after the VIN "Next" the dealer moved on to the Client step. Quotes 7084 / 7085 (vehicles 1522 / 1523,
+  VIN present): Price 25000, Kilometers 15000, GASOLINE, Cylinders 4, Engine size 1.8 on `/vehicle/{id}/edit` → the header "Generate Contract"
+  opened the Client step directly, with no Step 1 alert. Which product asks for which vehicle value is still not mapped (Q-018 open).
+- **Financed quote with an Extended warranty (7081, financing AutoCapital Canada):** header "Generate Contract" → `GET /quote/{id}/checkout` 200,
+  the Summary at once (no Financing card on it). The quote financing form `/quote/{id}/financing` requires Date of birth, Province, Type,
+  Net amount financed, Residual, Payment frequency, Term months, Interest rate and Financing company.

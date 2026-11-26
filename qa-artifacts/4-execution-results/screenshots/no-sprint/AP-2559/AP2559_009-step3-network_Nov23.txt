@@ -1,0 +1,8 @@
+AP2559_009 step 3 — document requests (method, address, status only). Captured 2026-11-24T02:03:05Z–02:03:20Z (Dev, quote 7051)
+GET /quote/7051/details?_locale=en => 200
+(click header "Generate Contract", href /quote/7051/checkout)
+GET /quote/7051/checkout => 302 -> GET /quote/7051/checkout/product/warranty => 200
+GET /quote/7051/checkout?_locale=en => 302 -> GET /quote/7051/checkout/product/warranty => 200
+GET /quote/7051/checkout/client?_locale=en => 200
+GET /quote/7051/checkout/vehicle?_locale=en => 200
+No POST was sent. Third-party chat widget requests omitted.

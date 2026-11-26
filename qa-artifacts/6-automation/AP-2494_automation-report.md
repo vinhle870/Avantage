@@ -1,101 +1,84 @@
 # Automation Report — AP-2494
-Date: 2026-11-02 · Source log: qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2494_2026-11-02.md
+Date: 2026-11-19 · Source log: qa-artifacts/4-execution-results/no-sprint/execution-log_AP-2494_2026-11-19.md
 Spec: playwright-automation/src/tests/dealer/quoteListContractsSearch_AP2494.spec.ts · Tag: @AP-2494
-Result: 14 of 14 PASSED cases automated — 14 passing, 0 fixme
+Result: 18 of 18 PASSED cases automated — 18 passing, 0 fixme
 
 ## Summary
-Every case that passed manually is now automated: the "Contracts" column headers on both tabs and in French, the contract numbers shown for a warranty, a creditor-insurance and a Permaplate contract, the blank cell of a quote without a contract, and all eight search cases (quote name, client details, VIN, no match, archived tab, other dealership). The spec is read-only: instead of repeating the manual run's set-up steps, which create quotes and a Chubb contract, it reads the Dev quotes that run left behind (6454, 6460, 6480–6483, archived 6245) — so it never creates data and never generates a contract. AP2494_010 (FAIL, AP-2517) and the four BLOCKED cases (AP-2518, no GAP data) have no confirmed behaviour and were not automated.
+Every case that passed manually on 2026-11-19 is now automated in the one AP-2494 spec: the "Contracts" column on both tabs and in French, the contract numbers shown for warranty, roadside, creditor, GAP and Permaplate contracts, two contracts on two lines, a blank cell, a product without a contract, and all seven search cases. The spec merged from the 2026-11-02 run failed in 6 of its 14 tests because it read fixed quote ids (6454, 6480–6483, archived 6245) that it found by paging through the list; those quotes have moved too deep or no longer match. It now finds each quote by searching its unique client email or quote name, reads the quote id from the result row, and checks that row — no fixed quote id and no paging. It stays read-only: it creates no quote and generates no contract, so no `ALLOW_AUTOSHIELD_CONTRACTS` guard is needed. AP2494_010 failed manually (known bug AP-2517) and is not automated.
 
 ## Cases
 | TC ID | Title | Status | Reason |
 |---|---|---|---|
-| AP2494_001 | Quote list Active tab shows a "Contracts" column and no "Produits" column | automated — passing | — |
-| AP2494_002 | Quote list Archived tab shows a "Contracts" column and no "Produits" column | automated — passing | — |
-| AP2494_003 | Quote list in French shows no "Produits" column; the new column's French label is recorded | automated — passing | Switches the shared account to French and always back to English (try/finally) |
-| AP2494_004 | A quote with a generated extended-warranty contract lists that contract in its Contracts cell | automated — passing | Reads quote 6454 (`26df1-844`) left on Dev; finds it page by page |
-| AP2494_005 | A quote with a newly generated roadside contract lists that contract in its Contracts cell | not selected | BLOCKED manually — AP-2518 (roadside Generate Contract HTTP 500) |
-| AP2494_006 | A quote with a creditor-insurance contract lists that contract in its Contracts cell | automated — passing | Read-only on quote 6480 (`AVP000170`); the Chubb contract is not generated again. Asserts "contains", since AP-2517 may add the sale number to the same cell |
-| AP2494_007 | A quote with a GAP insurance contract lists that contract in its Contracts cell | not selected | BLOCKED manually — test data not on dev: no GAP contract |
-| AP2494_008 | A quote with two generated contracts lists each one as its own entry, with no blank line | not selected | BLOCKED manually — AP-2518 |
-| AP2494_009 | A quote with a Permaplate contract shows that contract's number in its Contracts cell | automated — passing | Reads quote 6460 (`PNA-0000000019`); the admin cross-check (manual step 2) is replaced by the number it recorded |
-| AP2494_010 | A quote with a sales contract shows the sales contract number in its Contracts cell | not selected | FAILED manually — AP-2517 |
-| AP2494_011 | A quote with no generated contract shows a blank Contracts cell | automated — passing | Reads quote 6481 (client only) instead of creating a new quote |
-| AP2494_012 | A product saved without a contract adds no entry and no blank line to the Contracts cell | not selected | BLOCKED manually — AP-2518 |
-| AP2494_013 | Searching part of a quote name in a different letter case lists that quote | automated — passing | Reads quote 6482 "Zephyrine AP2494 959" instead of creating it |
-| AP2494_014 | Searching a client's first name, last name, email or full name lists that client's quote | automated — passing | Reads quote 6483 (Ysolde Brakwater-960) |
-| AP2494_015 | Searching part of a client's name or email in lower case — the result is recorded | automated — passing | — |
-| AP2494_016 | Searching part of a vehicle's VIN lists the quotes on that vehicle | automated — passing | Pages through all result pages; checks fewer pages than the unfiltered list rather than a fixed 43 rows, since other runs add quotes on vehicle 915 |
-| AP2494_017 | Searching a term that matches no quote lists no quote and shows no error | automated — passing | — |
-| AP2494_018 | Searching on the Archived tab and clearing the search — tab, paging and results are recorded | automated — passing | Uses archived quote 6245 ("LeAVtage") recorded as the first archived row |
-| AP2494_019 | Searching a client who belongs to another dealership lists none of that dealership's quotes | automated — passing | Other dealership's contract PNA-0000000016 (Test Dealer 2, VIN 3KPFL4A76HE021135) as recorded; the admin lookup (step 1) is not repeated |
+| AP2494_001 | Active tab shows "Contracts", no "Produits" | automated — passing | — |
+| AP2494_002 | Archived tab shows "Contracts", no "Produits" | automated — passing | — |
+| AP2494_003 | French list has no "Produits"; French label recorded | automated — passing | Test `AP2494_003_FrenchQuoteListHasNoProduitsAndLabelsAreRecorded`. Reads the account's language first and restores it (try/finally). On both French tabs it asserts only a header row and no "Produits"; the French labels are record-only (Q-006 open) and go to the test annotations. English headers are asserted after switching back |
+| AP2494_004 | Warranty contract number in the Contracts cell | automated — passing | Finds quote 6898 by `client.stage.2494001@yopmail.com`; expects exactly `26df1-852`. Set-up steps not repeated |
+| AP2494_005 | Roadside contract id in the Contracts cell | automated — passing | Finds quote 6899 by `client.stage.2494002@yopmail.com`; expects exactly `2803`. No AutoShield contract is created |
+| AP2494_006 | Creditor contract number in the Contracts cell | automated — passing | Finds quote 6900 by `client.stage.2494003@yopmail.com`; checks the cell contains `AVP000188` (the cell also holds 2804, and the sale once AP-2517 is fixed) |
+| AP2494_007 | GAP contract number in the Contracts cell | automated — passing | Finds quote 6901 by `client.stage.2494004@yopmail.com`; expects exactly `AVPG000080` |
+| AP2494_008 | Two contracts, one per line, no blank line | automated — passing | Quote 6900: `2804` and `AVP000188` are each their own list item, none blank, no link. "Contains", not "exactly", for the AP-2517 reason above |
+| AP2494_009 | Permaplate contract number in the Contracts cell | automated — passing | Finds quote 6902 by `client.stage.2494005@yopmail.com`; expects exactly `PNA-0000000030`. The admin cross-check (step 4) is replaced by the number it recorded |
+| AP2494_010 | Sales contract number in the Contracts cell | not selected | FAILED manually — known bug AP-2517 |
+| AP2494_011 | No contract → blank cell | automated — passing | Finds quote 6903 by `client.stage.2494006@yopmail.com`; the row shows client Vide Contrat-2494006 and VIN 1FAHP35NX8W239204; no list item and empty text |
+| AP2494_012 | Product without contract adds no entry | automated — passing | Quote 6898 still lists only `26df1-852` although it holds an Esthetic protection product without a contract |
+| AP2494_013 | Partial, upper-case quote-name search | automated — passing | Finds quote 6904 by its name "Zephyrine AP2494 2494007", then searches `PHYRINE` |
+| AP2494_014 | First, last, email and full-name searches | automated — passing | Quote 6905 (Ysolde Brakwater-2494008) found by all four terms |
+| AP2494_015 | Lower-case, partial and reversed-name searches | automated — passing | `ysolde`, `brakw`, `stage.2494008@yopmail`: quote 6905 listed and every row holds the term. Reversed full name: 6905 listed and every row holds both `Ysolde` and `Brakwater-2494008` |
+| AP2494_016 | Partial VIN search, any letter case | automated — passing | Follows the rendered page links through every result page for each term and checks each link keeps the keyword (Q-011); every row shows the VIN, ids newest first, quote 6905 listed, and the three terms list the same quotes in the same order (quotes newer than the first search's top id are ignored, so another run adding a quote on vehicle 915 in between does not fail it). "6905 is first" was dropped: other runs keep adding quotes on vehicle 915 |
+| AP2494_017 | No-match search shows no list and no error | automated — passing | Also checks page 1 returns with the same ids in the same order after the empty search |
+| AP2494_018 | Archived-tab search scope; empty search restores | automated — passing | Searches `lastName` (archived quote 6040's client) without a fixed id: at least one row, every row holds the term; the active client `Brakwater-2494008` is not found from Archived; after the empty search, "Active" opens with no keyword in the URL, newest first, page 2 differs from page 1 |
+| AP2494_019 | Other dealership's client is not found | automated — passing | PNA-0000000016 (Test Dealer 2, Nguyen, VIN 3KPFL4A76HE021135) as recorded; the admin lookup (step 1) is not repeated |
 
 ## Step map
 | TC ID | Step | Mapped to | Kind |
 |---|---|---|---|
-| all | login | DealerFlow.loginToDealerPortal() (fixture `dealerUser`, in `beforeEach`) | reused |
-| AP2494_001 | 1–2 | QuoteListFlow.openQuoteList('active') · verifyTabSelected('Active') | new |
-| AP2494_001 | 3 | QuoteListFlow.verifyHeaders(Vehicle, Client, Contracts, Date Created) | new |
-| AP2494_002 | 1–2 | QuoteListFlow.openQuoteList · clickTab('Archived', '/quotes/archived') · verifyTabSelected | new |
-| AP2494_002 | 3 | QuoteListFlow.verifyHeaders(EN) | new |
-| AP2494_003 | 2–3 | QuoteListFlow.switchLanguage('fr') · verifyTabSelected('Créé') · verifyHeaders(FR) · clickTab('Archivée') · verifyHeaders(FR) | new |
-| AP2494_003 | 4–5 | QuoteListFlow.switchLanguage('en') (finally) · verifyTabSelected('Active') · verifyHeaders(EN) | new |
-| AP2494_004 | 1–3 | QuoteListFlow.findQuoteRow('6454') | new |
-| AP2494_004 | 4 | QuoteListFlow.verifyContractsCell('6454', ['26df1-844']) | new |
-| AP2494_006 | 4 | QuoteListFlow.findQuoteRow('6480') | new |
-| AP2494_006 | 5 | QuoteListFlow.verifyContractsCellContains('6480', 'AVP000170') | new |
-| AP2494_009 | 3 | QuoteListFlow.findQuoteRow('6460') | new |
-| AP2494_009 | 4 | QuoteListFlow.verifyContractsCell('6460', ['PNA-0000000019']) | new |
-| AP2494_011 | 2 | QuoteListFlow.findQuoteRow('6481') | new |
-| AP2494_011 | 3 | QuoteListFlow.verifyContractsCellBlank('6481') | new |
-| AP2494_013 | 2 | QuoteListFlow.search('PHYRINE') | new |
-| AP2494_013 | 3 | QuoteListFlow.verifyQuoteListed('6482') · verifyEveryRowContains('phyrine') | new |
-| AP2494_014 | 2–5 | QuoteListFlow.search(term) · verifyQuoteListed('6483') · verifyEveryRowContains | new |
-| AP2494_015 | 2–4 | QuoteListFlow.search(term) · verifyQuoteListed('6483') | new |
-| AP2494_016 | 2–4 | QuoteListFlow.search(term) · verifyQuoteListed · verifyQuoteFirst · verifyEveryRowOnEveryPageContains('VIN: 1FAHP35NX8W239204') | new |
-| AP2494_017 | 2–3 | QuoteListFlow.search · verifyNoEntities · verifyKeywordBoxHolds | new |
-| AP2494_017 | 4 | QuoteListFlow.search('') · rows count 10 · readLastPageNumber | new |
-| AP2494_018 | 2–3 | QuoteListFlow.search(term, 'archived') · verifyQuoteListed('6245') · verifyTabSelected('Archived') · verifyNoEntities | new |
-| AP2494_018 | 4 | QuoteListFlow.search('', 'archived') · clickTab('Active', '/quotes') · readRowQuoteIds (page 1 vs page 2) | new |
-| AP2494_019 | 3–5 | QuoteListFlow.search(term) · verifyNoRowMentions('PNA-0000000016') · verifyNoEntities | new |
+| all | login | DealerFlow.loginToDealerPortal() (fixture `dealerUser`, `beforeEach`) | reused |
+| AP2494_001–002 | all | QuoteListFlow.openQuoteList · clickTab · verifyTabSelected · verifyHeaders | reused |
+| AP2494_003 | 1–5 | QuoteListFlow.readInterfaceLanguage · switchLanguage · verifyTabSelected · verifyHeadersHaveNoProduits (FR, record-only) · verifyHeaders(EN) | new · reused |
+| AP2494_004, _005, _007, _009, _012 | pre-conditions + find row | QuoteListFlow.findQuoteIdBySearch(client email) | new |
+| AP2494_004, _005, _007, _009, _012 | verification | QuoteListFlow.verifyContractsCell(id, [contract]) | reused |
+| AP2494_006, _008 | verification | QuoteListFlow.findQuoteIdBySearch · verifyContractsCellContains | new · reused |
+| AP2494_011 | 2–3 | QuoteListFlow.findQuoteIdBySearch · verifyEveryRowContains(client, VIN) · verifyContractsCellBlank | new · reused |
+| AP2494_013 | 1–3 | QuoteListFlow.findQuoteIdBySearch(quote name) · search('PHYRINE') · verifyQuoteListed · verifyEveryRowContains | new · reused |
+| AP2494_014–015 | 1–5 | QuoteListFlow.findQuoteIdBySearch(email) · search(term) · verifyQuoteListed · verifyEveryRowContains | new · reused |
+| AP2494_016 | 2–4 | QuoteListFlow.search · verifyNewestFirst · verifyFewerPagesThan · readIdsOnEveryPageContaining('VIN: 1FAHP35NX8W239204') · verifyIdsInclude · verifySameIdsInSameOrder | new · reused |
+| AP2494_017 | 1–4 | QuoteListFlow.readRowQuoteIds · search · verifyNoEntities · verifyKeywordBoxHolds · verifyTermNotRenderedAsHtml · verifyFullListBack · verifyPage1Ids | reused · new |
+| AP2494_018 | 1–4 | QuoteListFlow.search(term, 'archived') · verifyTabSelected · verifyEveryRowContains · verifyNoEntities · verifyFullListBack · clickTab · verifyNoKeywordInUrl · verifyNewestFirst · verifyPage2DiffersFromPage1 | reused · new |
+| AP2494_019 | 3–5 | QuoteListFlow.search · verifyNoRowMentions · verifyNoEntities | reused |
 
 ## New locators
 | Name | Expression | Page | Count |
 |---|---|---|---|
-| lblHeading | `page.locator('h1')` | /quotes | 1 |
-| tblQuotes | `page.locator('table').first()` | /quotes | 1 |
-| lblHeaders | `page.locator('table thead th')` | /quotes | 4 (one per column, by design) |
-| rows | `page.locator('table tbody tr')` | /quotes | 10 per page (list, by design) |
-| row(id) | `page.locator('table tbody tr:has(td[data-href="/quote/{id}/details"])')` | /quotes (id 6480) | 1 |
-| contractsCell(id) | `row(id).locator('td').nth(2)` → `li` entries | /quotes (id 6480: `<ul><li>AVP000170</li></ul>`) | 1 |
-| tab(label) | `page.locator('a.nav-link', { hasText: /^\s*{label}\s*$/ })` | /quotes — "Active", "Archived"; /quotes?_locale=fr — "Créé", "Archivée" | 1 each |
-| lblNoEntities | `page.locator('div.alert-warning[role="alert"]')` | /quotes?quote_search[keyword]=qzxwv-AP2494-nomatch | 1 |
-| lnkPages | `page.locator('.pagination a')` | /quotes | list (page numbers read from every href) |
-| btnOpenSearch | `page.locator('a[data-target="#searchForm"]')` | /quotes | 1 |
-| mdlSearch | `page.locator('#searchForm')` | /quotes | 1 |
-| lblSearchKeyword | `page.locator('label[for="quote_search_keyword"]')` | /quotes (EN and FR) | 1 |
-| txtSearchKeyword | `page.locator('#quote_search_keyword')` | /quotes | 1 |
-| btnSearch | `page.locator('#quote_search_save')` | /quotes | 1 |
-
-Verified on v2dev 2026-11-02 in the browser (dealer login typed only into the login form), then the tab was closed. The sidebar also links to `/quotes`, so the tabs are matched by text, not by href (`a.nav-link[href="/quotes"]` counts 2).
+| — | No new locator. Every element used is in QuoteListPage, verified on v2dev 2026-11-02 and still matching on 2026-11-19 (two clean runs). | — | — |
 
 ## Files changed
 | File | Change |
 |---|---|
-| src/pages/dealerPortal/QuoteListPage.ts | **new** — page object for /quotes and /quotes/archived: headers, rows, Contracts cell, tabs, empty state, pagination, search dialog |
-| src/flows/QuoteListFlow.ts | **new** — read-only flow with all assertions (open list, switch language, find a row by paging, Contracts-cell checks, search and result checks, paging and clear checks) |
-| src/tests/dealer/quoteListContractsSearch_AP2494.spec.ts | **new** — 14 tests tagged `@dealer @AP-2494`, skipped outside v2dev |
-
-No existing file was changed: the QA's uncommitted `DealerFlow.ts`, `src/pages/dealerPortal/index.ts` and `test-fixtures.ts`, and the committed `DealerQuotesPage.ts`, are untouched (the new page object is not registered in the fixtures; the spec builds `QuoteListFlow` from `page`).
+| src/flows/QuoteListFlow.ts | added findQuoteIdBySearch(), verifyNewestFirst(), readIdsOnEveryPageContaining() (+ private readPageLinkHref()), verifyIdsInclude(), verifySameIdsInSameOrder(), verifyPage1Ids(), verifyNoKeywordInUrl(), verifyHeadersHaveNoProduits(), readInterfaceLanguage(); existing methods unchanged |
+| src/tests/dealer/quoteListContractsSearch_AP2494.spec.ts | rewritten: data found by client email / quote name search instead of fixed ids; added AP2494_005, _007, _008, _012; 18 tests |
 
 ## Run
-Command: `npx playwright test --project=chromium --grep @AP-2494`
-Lint: pass · Run: 14 passed, 0 fixme, 2.3 min (1 worker). After the R5 clean-up (spec assertions moved into QuoteListFlow), `--repeat-each=2`: 28 passed, 4.4 min, no flaky test.
+Command: `npx playwright test --project=chromium --grep @AP-2494` (Dev, v2dev, one worker)
+Lint: pass · After R5 round-1 rework: Run 1: 18 passed, 0 fixme, 4.4 min · Run 2: 18 passed, 0 fixme, 4.2 min — no flaky test (two separate runs). Before the rework: 18 passed twice (4.2 and 4.1 min)
 
-## Review
-R5 (stlc-qa-reviewer, inline, round 1): **APPROVE** — 0 blocker · 0 major · 2 minor (see qa-artifacts/7-reviews/AP-2494_review.md).
+Before the rewrite the merged spec ran 8 passed, 6 failed on 2026-11-19 (the fixed-id quotes).
+
+## Reviewer R5
+Round 1: REWORK (0 blocker, 3 major, 5 minor) — qa-artifacts/7-reviews/AP-2494_review.md. Round-1 rework:
+- F-1 (major) fixed — AP2494_003 asserts only "no Produits" on the French tabs, records the French labels as annotations, keeps the English check, renamed.
+- F-2 (major) fixed — AP2494_015 asserts every row holds each term; the reversed name needs both `Ysolde` and `Brakwater-2494008`.
+- F-3 (major) fixed — the three `test.expect` calls moved into QuoteListFlow (verifyIdsInclude, verifySameIdsInSameOrder, verifyPage1Ids), each in a `test.step`; the spec calls flows only.
+- F-4 (minor) fixed — AP2494_011 checks the row shows the client name and the VIN.
+- F-5 (minor) fixed — verifyNoKeywordInUrl() after clicking "Active"; clickTab unchanged.
+- F-6 (minor) fixed — readIdsOnEveryPageContaining now follows the rendered page links and checks each keeps the keyword; the cross-search comparison ignores quotes newer than the first search's top id.
+- F-7 (minor) partly fixed — verifyNewestFirst is wrapped in a `test.step`. The loop is not shared with the existing verifyEveryRowOnEveryPageContains, because sharing it means editing that existing method, which the rework constraints forbid. It is no longer a copy: the new loop walks the rendered page links, while the old one builds the URLs itself.
+- F-8 (minor) fixed — AP2494_003 reads the account's language from the list heading first and restores that language.
 
 ## Pull request
-PR skipped: gh CLI not installed (run with `--no-pr`). Nothing was committed or pushed.
+PR skipped: `--no-pr` — the registry's vcs base_branch `dev` does not have the automation framework (merged to main only). Reviewer R5 runs next (`--review external`).
 
 ## Not passing
 None.
+
+## Left on Dev
+Nothing. The spec only opens list pages and submits searches (GET); AP2494_003 switches the shared dealer account's language to French and restores English in `finally`. It reads the quotes 6898–6905 that the 2026-11-19 manual run left behind; if one of them is ever archived or deleted, `findQuoteIdBySearch` fails with a message naming that run.

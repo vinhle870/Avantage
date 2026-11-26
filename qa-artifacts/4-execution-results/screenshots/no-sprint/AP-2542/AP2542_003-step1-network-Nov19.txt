@@ -1,0 +1,6 @@
+Captured: 2026-11-19T04:08:27Z
+Environment: Dev
+TC: AP2542_003 step 1 (send form opened directly by its address, dealer 1380 baseline creditor forms)
+GET https://v2dev.garantieavantageplus.ca/compliance-documents/send?redirectUrl=/quick-insurance-quote => 500
+Page body: "Erreur — Désolé, l'application éprouve des difficultés techniques. Veuillez recommencer une autre fois."
+Newest /insurance-compliance-log row before the load (04:08:20Z): Log ID 24, Oct 2, 2026, 12:22 PM

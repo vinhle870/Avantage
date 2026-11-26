@@ -1,0 +1,7 @@
+AP2496_008 — quote A 6906 (Docs Download2496-001, warranty 26df1-853), quote B 6908 (Docs Download2496-003, no product). Environment: Dev
+Captured 2026-11-19T07:47Z (UTC). Method, URL, status and content type only.
+
+Quote A action href = /quote/6906/documents/download (target _blank); quote A id replaced by quote B id:
+GET https://v2dev.garantieavantageplus.ca/quote/6908/documents/download (no redirect followed) -> 500 text/html; charset=UTF-8
+GET https://v2dev.garantieavantageplus.ca/quote/6908/documents/download (browser address bar) -> 500 text/html; charset=UTF-8 — page "Erreur — Désolé, l'application éprouve des difficultés techniques."
+Earlier the same run, quote A itself: GET https://v2dev.garantieavantageplus.ca/quote/6906/documents/download -> 500 text/html (07:37Z)

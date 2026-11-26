@@ -1,0 +1,23 @@
+AP2543_004 step 2 — status read on every Roadside contract page (Environment: Dev). Read only: no "Cancel", no "Submit".
+Captured: 2026-11-23T13:48Z (UTC). List: /road-side-protection-contracts?_locale=en, 2 pages (10 + 9 rows), 19 contracts.
+Each page opened with GET /quote/{quote}/auto-shield-contract/{id}?_locale=en => 200; field read = "Status Code".
+2823 (quote 6944) = OPEN_SUBMITTED
+2822 (quote 6942) = OPEN_SUBMITTED
+2806 (quote 6913) = OPEN_SUBMITTED
+2805 (quote 6909) = OPEN_SUBMITTED
+2804 (quote 6900) = OPEN_SUBMITTED
+2803 (quote 6899) = OPEN_SUBMITTED
+2802 (quote 6871) = OPEN_SUBMITTED
+2801 (quote 6870) = OPEN_SUBMITTED
+2800 (quote 6867) = OPEN_SUBMITTED
+2799 (quote 6866) = OPEN_SUBMITTED
+2798 (quote 6864) = OPEN_SUBMITTED
+2797 (quote 6863) = OPEN_SUBMITTED
+2796 (quote 6861) = OPEN_SUBMITTED
+2795 (quote 6860) = OPEN_SUBMITTED
+2794 (quote 6857) = OPEN_SUBMITTED
+2793 (quote 6856) = OPEN_SUBMITTED
+2782 (quote 6597) = OPEN_SUBMITTED
+2698 (quote 6254) = OPEN_SUBMITTED
+2697 (quote 6253) = OPEN_SUBMITTED
+Result: no contract with a status not starting with OPEN_ -> BLOCKED "test data not on Dev" (Q-004).

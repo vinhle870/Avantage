@@ -1,0 +1,14 @@
+AP2560_003 step 3 — values read from the page (Environment: Dev)
+Capture time: 2026-11-24T02:14:55Z (GET of the Client step; read from the form after the page loaded)
+URL: /quote/7055/checkout/client?_locale=en (GET 200, opened by address; the header "Generate Contract" had landed on /quote/7055/checkout/product/warranty)
+Client card error messages = none; count badge = none
+email = client.stage.2560003@yopmail.com
+firstName = Client
+lastName = Card2560-003
+address = 300 Rue Test
+city = Montréal
+province = Québec
+postalCode = 12345
+telHome = 514-555-0003
+telWork = 514-555-1003
+Quote details client card (2026-11-24T02:15:07Z, /quote/7055/details): Client Card2560-003 | 300 Rue Test | Montréal Québec | 12345 | client.stage.2560003@yopmail.com | 514-555-0003

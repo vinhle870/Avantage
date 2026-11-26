@@ -1,0 +1,12 @@
+AP2551_004 step 4 — failed-submit rule (Q-008) — values read after the refused submit
+Environment: Dev
+Capture time: 2026-11-23T16:16:05Z (read from the page by script; screenshots 16:16:19Z and 16:16:22Z)
+URL: https://v2dev.garantieavantageplus.ca/quote/7007/details?_locale=en
+header buttons = Back | Generate Contract | Send compliance documents | Archive
+Extended warranty row = "CA$1,500.00"; menu items = Edit (/quote/7007/warranty/edit), Generate Contract (/quote/7007/warranty/generate-contract), Delete (/quote/7007/cancel-product/warranty); contract number = none
+Esthetic protection row = "Antirouille – Rust+Sound (combo) Cost: CA$80.00$ CA$80.00"; menu items = Edit, Generate Contract (/quote/7007/permaplate-create-contract), Delete; contract number = none
+Roadside Protection row = "CA$250.00"; menu items = Edit, Generate Contract (/quote/7007/road-side-protection-create-contract), Delete; contract number = none
+Gap Insurance row = "- None Selected -" (not added in this case)
+Creditors insurance row = "- None Selected -" (not added in this case)
+URL: https://v2dev.garantieavantageplus.ca/road-side-protection-contracts?_locale=en&page=1..3
+roadside list rows scanned = 28 (3 pages); rows with VIN 2T1BURHE0NC551004 = 0; newest row = 2836 2T1BURHE0NC550910 (AP-2550)

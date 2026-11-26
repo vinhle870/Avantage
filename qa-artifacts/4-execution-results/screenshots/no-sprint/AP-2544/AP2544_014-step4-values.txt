@@ -1,0 +1,7 @@
+Captured: 2026-11-23T14:21:48Z (time of the last screenshot of this step; corrected 2026-11-23 for R3 round 1 F-3 — the earlier value was written afterwards and was later than the capture)  Environment: Dev
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1413/details
+heading = Vehicle VIN:2T1BURHE0NC544914 (was 2T1BURHE0NC544014)
+URL: https://v2dev.garantieavantageplus.ca/vehicle/1413/quotes
+quotes tab row = Vehicule Card2544-014, VIN 2T1BURHE0NC544914, Nov 23, 2026
+URL: https://v2dev.garantieavantageplus.ca/quote/6962/auto-shield-contract/2828
+App Number = RHTWQ-2828; Status Code = OPEN_SUBMITTED; Vehicle vin = 2T1BURHE0NC544914; Vehicle inServiceDate = 2022-06-01T00:00:00

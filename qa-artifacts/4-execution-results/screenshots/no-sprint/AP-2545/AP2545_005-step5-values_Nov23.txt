@@ -1,0 +1,22 @@
+capture_time_utc: 2026-11-23T14:45:02.946Z
+url: https://v2dev.garantieavantageplus.ca/quote/6969/insurance/create-contract/gap
+headings: H1 GAP insurance / H4 Vehicle identification / H4 Owner identification / H4 Financing information / H3 Program Summary
+{Vehicle identification} [vehicleVIN] [text, required] = 1FAHP35NX8W239204
+{Owner identification} First name [text, required] = Contract
+{Owner identification} Last name [text, required] = Owner2545-005
+{Owner identification} Company [text] = Societe2545-005
+{Owner identification} Distributor name [text] = Distrib2545
+{Owner identification} Address [text, required] = 200 Rue Test
+{Owner identification} Address 2 [text] = Bureau 5
+{Owner identification} City [text, required] = Montréal
+{Owner identification} Province [select, required] = Québec
+{Owner identification} Postal code [text, required] = H2X 1Y4
+{Owner identification} Email [email, required] = client.stage.2545005@yopmail.com
+{Owner identification} Home phone [text, required] = 514-555-1005
+{Owner identification} Work phone [text, required] = 514-555-2005
+{Owner identification} Indian status certificate [text] = ISC2545005
+{Owner identification} Drivers license [text] = DL2545005
+{Owner identification} Date of birth [date, required] = 1985-06-15
+province options (b_contract[ownerProvince]): Choose | Québec | Ontario | British Columbia | Alberta | Manitoba | Saskatchewan | Nova Scotia | New Brunswick | Newfoundland and Labrador | Prince Edward Island | Northwest Territories | Yukon | Nanavut
+text on page: Indian status=true; Drivers license=true; FORM-L25=false; privacy policy=false; Date of birth=true; Tax exemption=false; Distributor=true; Co-owner=false
+post-processed: rebuilt at 2026-11-23T14:52:12Z from the JSON-quoted browser_evaluate output (values unchanged; note added 2026-11-23 per R3 F-2)

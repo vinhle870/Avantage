@@ -1,0 +1,7 @@
+AP2559_009 step 4/5 — card headings read on every check-out page of quote 7051 (Dev). Captured 2026-11-24T02:03:05Z–02:03:20Z
+/quote/7051/checkout -> 302 -> /quote/7051/checkout/product/warranty: H3 Extended warranty (Warranty date start 2026-11-23, Financing company* = "Choose") · H3 Summary of products
+/quote/7051/checkout/client: H3 Client · H3 Summary of products
+/quote/7051/checkout/vehicle: H3 Vehicle · H3 Summary of products
+Summary step not reachable by address (redirects to the warranty step while Financing company is empty); nothing submitted.
+Headings containing "financ" (visible or hidden): none. Text "Financing information" anywhere in main: none.
+"Financing company*" select inside the Extended warranty card noted — not the card judged (AP-2532 area).

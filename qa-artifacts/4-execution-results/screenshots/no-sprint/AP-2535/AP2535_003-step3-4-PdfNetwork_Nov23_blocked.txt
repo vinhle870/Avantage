@@ -1,0 +1,14 @@
+AP2535_003 — Esthetic protection contract PDF requests, Dev, 2026-11-23 (captured ~13:03-13:04 UTC)
+Environment: Dev
+Quote 6927, contract PNA-0000000037
+
+Step 3 (embedded viewer on /quote/6927/permaplate-contract?_locale=en):
+GET https://v2dev.garantieavantageplus.ca/quote/6927/permaplate-contract-download => 500
+
+Step 4 (new tab opened by "Open PDF in new tab", target=_blank):
+GET https://v2dev.garantieavantageplus.ca/quote/6927/permaplate-contract-download => 500
+
+Also seen at AP2535_001 step 5 (quote 6925):
+GET https://v2dev.garantieavantageplus.ca/quote/6925/permaplate-contract-download => 500
+
+Known defect: AP-2512 (Esthetic protection PDF HTTP 500 on Dev).

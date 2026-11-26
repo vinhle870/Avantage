@@ -1,0 +1,16 @@
+AP2560_010 step 4 — values read after reopening and reloading the check-out (Environment: Dev)
+Capture time: 2026-11-24T02:24:27Z
+GET /quote/7061/checkout?_locale=en => 302 -> /quote/7061/checkout/product/warranty => 200; reload => 200 (no error page)
+Client step: /quote/7061/checkout/client?_locale=en (GET 200, then reloaded); Client card error messages = none
+email = client.stage.2560010@yopmail.com
+firstName = Client
+lastName = Card2560-010
+company = Compagnie Élan
+address = 300 Rue Test
+address2 = App. 2B
+city = Montréal
+province = Québec
+postalCode = H2X 1Y4
+telHome = 514-555-0010
+telWork = 514-555-1010
+driversLicense = T1234-56789-01234

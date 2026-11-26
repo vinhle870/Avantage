@@ -1,0 +1,3 @@
+Captured 2026-11-23T14:04Z, Environment: Dev
+GET https://v2dev.garantieavantageplus.ca/quote/6949/warranty/generate-contract => 200
+Page form fields (names only): warranty_finalize[vehicleVIN], owner*, dateStart, financingCompany, save — no In service date field

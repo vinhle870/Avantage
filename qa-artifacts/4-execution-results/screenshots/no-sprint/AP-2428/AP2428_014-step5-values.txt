@@ -1,0 +1,15 @@
+AP2428_014 step 5 — Environment: Dev — values read 2026-11-23 12:17Z
+Contract PNA-0000000031 on quote 6914 (row identified by its Download link /quote/6914/permaplate-contract-download)
+
+Step 1 (before, option 20 Dealer Cost 80.00):
+  /permaplate-contracts  Contract cost price = 225.00$
+  /quote/6914/details    Esthetic protection row = CA$225.00 (Antirouille – Rust+Sound (combo), Peinture – Céramique + Graphene, Extra care (5 ans couverture ))
+  /quote/6914/permaplate-contract  shows no option names or amounts (only an embedded PDF from /quote/6914/permaplate-contract-download, HTTP 500)
+
+Step 2: /admin/permaplate/3/option/20/edit  Dealer Cost 80.00 -> 90.00, "Option saved successfully"; details row 20 = 90.00
+
+Step 3 (after the change):
+  /permaplate-contracts  Contract cost price = 225.00$
+  /quote/6914/details    Esthetic protection row = CA$225.00
+
+Step 4: Dealer Cost 90.00 -> 80.00, "Option saved successfully"; details row 20 = 80.00

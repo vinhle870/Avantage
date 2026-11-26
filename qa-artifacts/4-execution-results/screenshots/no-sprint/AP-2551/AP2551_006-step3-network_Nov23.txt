@@ -1,0 +1,7 @@
+AP2551_006 step 3 — request lines (method, address, status only), Environment: Dev, captured 2026-11-23T16:23Z
+GET  https://v2dev.garantieavantageplus.ca/quote/7009/checkout => 302 (header "Generate Contract", 16:22:0xZ)
+GET  https://v2dev.garantieavantageplus.ca/quote/7009/checkout/product/roadside => 200
+POST https://v2dev.garantieavantageplus.ca/quote/7009/checkout/product/roadside => 302 (Next, 16:22:15Z)
+GET  https://v2dev.garantieavantageplus.ca/quote/7009/checkout => 200 (Summary step)
+POST https://v2dev.garantieavantageplus.ca/quote/7009/checkout => 302 (Generate Contract, one click at 16:22:34Z)
+GET  https://v2dev.garantieavantageplus.ca/quote/7009/details => 200 (landed 16:23:0xZ, flash "The contracts have been generated successfully")

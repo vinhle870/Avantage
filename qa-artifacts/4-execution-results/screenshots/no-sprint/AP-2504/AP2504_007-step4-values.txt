@@ -1,0 +1,8 @@
+AP2504_007 step 4 — persistence re-check (R3 round 1 F-2), read-only. Environment: Dev.
+Captured: 2026-11-23T12:54:32Z
+URL: GET https://v2dev.garantieavantageplus.ca/quote/6922/client?_locale=en => 200
+Work phone = 5145550277   (field "Tel work*", #quote_client_telWork; entered on the GAP page before submit, replacing 5145550202)
+Home phone = 5145550201   (field "Tel home*", #quote_client_telHome; unchanged)
+Last name  = Owner2504-007-1123
+Nothing was saved, submitted or created during this re-check.
+Screenshot: AP2504_007-step4-ClientPhonesFull-Nov23_pass.png (full page, both phone fields visible)

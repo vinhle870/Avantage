@@ -1,0 +1,10 @@
+AP2518_001 step 4 — direct address typed on quote 6856 (Dev, 2026-11-19 ~04:24:19Z)
+Environment: Dev (https://v2dev.garantieavantageplus.ca/)
+Method, address, status only (from the browser network log). No redirect hop in the load.
+
+GET https://v2dev.garantieavantageplus.ca/quote/6856/details?_locale=en => 200   (opened first, as the step says)
+GET https://v2dev.garantieavantageplus.ca/quote/6856/road-side-protection-create-contract?_locale=en => 200
+
+Final address: /quote/6856/road-side-protection-create-contract?_locale=en
+H1: "Road Side protection program"; Back link → /quote/6856/details
+Form shows "Road Side Protection Option = Protection Hasards PNEU + ROUE | Standard | 12 months | 200$" and a "Generate Contract" submit button.

@@ -1,0 +1,6 @@
+Capture time (UTC): 2026-11-24T03:01:59Z (products POST at 03:01:41Z)
+Environment: Dev
+URL: /quote/7078/checkout/product/roadside (reopened via the Summary row "Edit")
+Stock number = STK2567013
+In service date = 2022-06-01
+requests = POST /quote/7078/checkout/product/roadside 302; GET /quote/7078/checkout 200 (Summary, flash "Roadside Protection saved")

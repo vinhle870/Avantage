@@ -1,0 +1,14 @@
+AP2496_007 step 1 — warranty contract 26df1-856 (id 856) on quote 6911, Environment: Dev
+Captured 2026-11-19T07:46Z (UTC), before the cancel. Text read from the PDF with pypdf.
+
+GET https://v2dev.garantieavantageplus.ca/warranty/856/pdf -> 200 application/pdf (inline; filename=contrat.pdf)
+Page count = 3
+Page-1 title = "WARRANTY PROGRAM" (pages 2 and 3 start "GENERAL CONDITIONS OF WARRANTY PROGRAM - CONTRACT")
+Marker "Automation Test Program" = not found on any page
+Marker "20m/20000km" = not found on any page (page 1 prints the term as "20 20000 km default 1")
+Contract number "26df1-856" = page 1 (after "Merchant # 1012")
+Word "CANCELLED" (upper case) = not found before the cancel
+
+After the dealer cancel (07:46:53Z), same PDF:
+GET https://v2dev.garantieavantageplus.ca/warranty/856/pdf -> 200 application/pdf
+Page count = 3; "26df1-856" no longer printed; "CANCELLED" printed on page 1 ("Merchant # 1012 CANCELLED") and on pages 2–3 ("Application # 1012 CANCELLED") — the AP-708 behaviour.

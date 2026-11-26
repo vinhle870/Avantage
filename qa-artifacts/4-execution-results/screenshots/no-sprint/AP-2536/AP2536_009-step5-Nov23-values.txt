@@ -1,0 +1,12 @@
+AP2536_009 step 5 - values after closing the Cancel contract modal without Save and reloading (Environment: Dev)
+capture time: 2026-11-23T13:33:58Z
+How the modal closed: click on the dark area outside the modal (no close (x) icon exists; Escape closed it in AP2536_008)
+Messages after closing: none
+Contract page: https://v2dev.garantieavantageplus.ca/quote/6941/chubb/insurance  (HTTP 200 after reload)
+  heading = "Creditor insurance contract"
+  Cancel action = present, header button "Cancel" -> /quote/6941/chubb/insurance/cancel (same place step 2 found it)
+  text saying cancelled/annule = none
+Quote page: https://v2dev.garantieavantageplus.ca/quote/6941/details  (HTTP 200)
+  Creditors insurance row = "Creditors insurance AVP000197 CA$18.58 /m"
+  contract number link = AVP000197 -> /quote/6941/chubb/insurance ; download icon -> /quote/6941/chubb/insurance/contract-pdf
+  text saying cancelled = none

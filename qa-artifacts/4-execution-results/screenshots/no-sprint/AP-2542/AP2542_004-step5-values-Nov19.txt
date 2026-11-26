@@ -1,0 +1,8 @@
+Environment: Dev
+Captured: 2026-11-19T04:07:56Z (admin) / 04:08:02Z (dealer)
+URL: https://v2dev.garantieavantageplus.ca/admin/dealer/1380/chubb-insurance (reopened after the restore Save at 04:07:53Z)
+chubb_insurance[creditorAccountNumber] = AP0001
+chubb_insurance[creditorForm][] selected = GC6201MQ:PM30 (Creditor Monthly PM30), GC6201MQ:PM50 (Creditor Monthly PM50), AVPG:TGGAP (GAP)
+Step-1 baseline (04:06:54Z) = AP0001; GC6201MQ:PM30, GC6201MQ:PM50, AVPG:TGGAP  -> identical
+URL: https://v2dev.garantieavantageplus.ca/quick-insurance-quote
+quick_insurance_chubb[form] options = GC6201MQ:PM30, GC6201MQ:PM50 (same as before the case, 04:05:29Z)
